@@ -6,6 +6,7 @@ import { ArrowUpRight, Globe, Mail } from "lucide-react";
 import { FacebookIcon, InstagramIcon, LinkedInIcon, TelegramIcon, TikTokIcon, YouTubeIcon } from "./BrandIcons";
 import styles from "./links.module.css";
 import { WhatsAppHelp } from "./WhatsAppHelp";
+import { LinksAnalytics } from "./LinksAnalytics";
 
 /*
  * Mobile bio page: a compact Academy catalogue and one primary action.
@@ -146,6 +147,7 @@ export default function LinksPage() {
       <div className={styles.help}>
         <WhatsAppHelp channelUrl={whatsappChannelUrl} phone="+2250152375828" />
       </div>
+      <LinksAnalytics />
     </div>
   );
 }

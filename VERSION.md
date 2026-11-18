@@ -1,5 +1,7 @@
 ## Version History
 
+- 2026-11-18: Prepared consent-based visit, source and social-link click analytics for `/links`, using a dedicated GA4 property and fixed destination labels.
+
 - 2026-11-16: Put paid programmes first and condensed their benefits; moved the clearly labelled free course to the end of the bio-page Academy block.
 
 - 2026-11-16: Clarified the free course's learning outcomes and dedicated entry button; paid programmes explain concrete projects and their preorder terms with explicit programme links.
