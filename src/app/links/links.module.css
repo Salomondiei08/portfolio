@@ -63,6 +63,20 @@
   color: var(--muted-foreground);
 }
 
+/* The second free course: a quiet text link under the main button. */
+.freeAlso {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: inherit;
+}
+
 .cta {
   margin-top: 0.75rem;
   display: flex;

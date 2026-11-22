@@ -96,13 +96,16 @@ export default function LinksPage() {
         </ul>
 
         <section aria-labelledby="free-course" className={styles.freeCourse}>
-          <a href={`${ACADEMY}/cours/etre-plus-productif-grace-a-l-ia${academyReferral}&utm_content=course_productivity`} {...external} className={`${styles.freeHeading} ${focus}`}>
-            <h3 id="free-course" className={styles.courseName}>Productivité avec l’IA</h3>
+          <a href={`${ACADEMY}/cours/ai-fundamentals${academyReferral}&utm_content=course_fundamentals`} {...external} className={`${styles.freeHeading} ${focus}`}>
+            <h3 id="free-course" className={styles.courseName}>AI Fundamentals</h3>
             <span className={styles.price}>Gratuit</span>
           </a>
-          <p className={styles.freeDescription}>Les bases de ChatGPT et des agents IA.</p>
-          <a href={`${ACADEMY}/cours/etre-plus-productif-grace-a-l-ia${academyReferral}&utm_content=start_free`} {...external} className={`${styles.cta} ${focus}`}>
-            Découvrir le cours gratuit <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+          <p className={styles.freeDescription}>Les bases de l’IA avec ChatGPT, Claude et Gemini. Nouvelle version en ligne.</p>
+          <a href={`${ACADEMY}/cours/ai-fundamentals${academyReferral}&utm_content=start_free`} {...external} className={`${styles.cta} ${focus}`}>
+            Commencer la formation gratuite <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </a>
+          <a href={`${ACADEMY}/cours/etre-plus-productif-grace-a-l-ia${academyReferral}&utm_content=course_productivity`} {...external} className={`${styles.freeAlso} ${focus}`}>
+            Aussi gratuit : Productivité avec l’IA <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
           </a>
         </section>
       </section>
