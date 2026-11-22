@@ -96,10 +96,11 @@ export default function LinksPage() {
         </ul>
 
         <section aria-labelledby="free-course" className={styles.freeCourse}>
-          <a href={`${ACADEMY}/cours/ai-fundamentals${academyReferral}&utm_content=course_fundamentals`} {...external} className={`${styles.freeHeading} ${focus}`}>
+          {/* Plain heading, not a link: the button below is the one way into the free course. */}
+          <div className={styles.freeHeading}>
             <h3 id="free-course" className={styles.courseName}>AI Fundamentals</h3>
             <span className={styles.price}>Gratuit</span>
-          </a>
+          </div>
           <p className={styles.freeDescription}>Les bases de l’IA avec ChatGPT, Claude et Gemini. Nouvelle version en ligne.</p>
           <a href={`${ACADEMY}/cours/ai-fundamentals${academyReferral}&utm_content=start_free`} {...external} className={`${styles.cta} ${focus}`}>
             Commencer la formation gratuite <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
