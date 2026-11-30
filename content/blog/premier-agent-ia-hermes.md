@@ -4,6 +4,7 @@ date: "2026-06-28"
 description: "Un guide pratique pour passer du chatbot à l'agent autonome, même si tu n'es pas développeur."
 tags: ["IA", "Agents", "Hermes", "Tutoriel", "Automatisation"]
 category: "Guides"
+animation: "agent"
 lang: "fr"
 translation: "first-ai-agent-hermes"
 coverImage: "/images/blog/hermes/cover.webp"

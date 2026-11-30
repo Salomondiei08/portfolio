@@ -1,5 +1,7 @@
 ## Version History
 
+- 2026-12-01: Each article opens with its own animation instead of a static cover: the Hermes agent calling its tools, the AI-written compiler passing the kernel and failing the freshman code, self-attention over a sentence, and Shenzhen at night. Cover images remain for link previews.
+
 - 2026-11-30: Writing gets categories (Guides, Experiments, Field notes) with filters, EN/FR badges and a language switch on translated articles. The Hermes guide now exists in English and French with cropped screenshots, captions and a new cover. China photos fixed (they showed sideways).
 
 - 2026-11-30: New design. Single reading column with a floating dock, Schibsted Grotesk and IBM Plex Sans through next/font, next/image everywhere. Home research tile with a learning network animation; research page explains the goal with a live learning loop. About page removed (redirects to home). Sidebar, chat widget, Futura and the green theme are gone.

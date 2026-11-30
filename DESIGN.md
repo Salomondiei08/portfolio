@@ -111,7 +111,7 @@ Rounded rectangles everywhere: 9 to 11 px for buttons and logo marks, 16 px for 
 
 ## Components
 
-`top` header, `tile` research tile with `LearningNetwork` canvas, `pub` paper row, `proj` project row with `mark` logo, `rows` list (experience, press, writing), `post-row`, `pcard` project card with screenshot, `loop` research explainer with `LearningLoop` canvas and four `step` captions, `dock` with `di` items and tooltips, `pill-btn`, `chips`, `site-footer`.
+`top` header, `tile` research tile with `LearningNetwork` canvas, `pub` paper row, `proj` project row with `mark` logo, `rows` list (experience, press, writing), `post-row`, `pcard` project card with screenshot, `loop` research explainer with `LearningLoop` canvas and four `step` captions, `cover scene` animated article header drawn by `PostScene` (one scene per post, picked with `animation:` in the frontmatter; the cover image stays for link previews), `dock` with `di` items and tooltips, `pill-btn`, `chips`, `site-footer`.
 
 ## Do's and Don'ts
 

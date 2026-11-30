@@ -4,6 +4,7 @@ date: "2026-02-14"
 description: "I tested Anthropic's AI-generated C compiler on an old C project and learned where it shines, where it breaks, and why Docker helped."
 tags: ["AI", "Compilers", "Rust", "C", "Docker", "Anthropic"]
 category: "Experiments"
+animation: "compiler"
 published: true
 ---
 

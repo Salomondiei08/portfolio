@@ -4,6 +4,7 @@ date: "2024-01-20"
 description: "A comprehensive breakdown of the transformer architecture that powers modern AI systems."
 tags: ["AI", "Transformers", "Deep Learning", "Tutorial"]
 category: "Guides"
+animation: "attention"
 published: true
 ---
 

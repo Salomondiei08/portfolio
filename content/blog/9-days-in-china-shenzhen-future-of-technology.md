@@ -6,6 +6,7 @@ tags: ["China", "Shenzhen", "Travel", "Technology", "AI", "Hardware"]
 coverImage: "/images/blog/ai-ad-shenzen.webp"
 coverAlt: "AI advertisement at the Shenzhen airport"
 category: "Field notes"
+animation: "city"
 published: true
 ---
 

@@ -4,6 +4,7 @@ date: "2026-06-28"
 description: "A practical guide to going from chatbot to autonomous agent, even if you are not a developer."
 tags: ["AI", "Agents", "Hermes", "Tutorial", "Automation"]
 category: "Guides"
+animation: "agent"
 lang: "en"
 translation: "premier-agent-ia-hermes"
 coverImage: "/images/blog/hermes/cover.webp"

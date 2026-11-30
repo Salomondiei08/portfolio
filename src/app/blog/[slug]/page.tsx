@@ -4,6 +4,7 @@ import Image from "next/image";
 import { getAllPostSlugs, getPostBySlug, getAllPosts, primaryPosts, type PostMeta } from "@/lib/markdown";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
+import { PostScene, type SceneName } from "@/components/site/PostScene";
 import { BlogNewsletterWidget } from "@/components/portfolio/BlogNewsletterWidget";
 
 interface Props {
@@ -164,7 +165,11 @@ export default async function BlogPostPage({ params }: Props) {
           <h1>{post.title}</h1>
           {post.description && <p>{post.description}</p>}
         </header>
-        {post.coverImage && (
+        {post.animation ? (
+          <div className="cover scene">
+            <PostScene scene={post.animation as SceneName} />
+          </div>
+        ) : post.coverImage && (
           <div className="cover">
             <Image src={post.coverImage} alt={post.coverAlt || post.title} fill sizes="(max-width: 760px) 100vw, 720px" priority />
           </div>

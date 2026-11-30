@@ -23,6 +23,8 @@ export interface PostMeta {
   category: string;
   /** Slug of the same article in the other language, if it exists. */
   translation?: string;
+  /** Animated header scene drawn by PostScene, in place of the cover image. */
+  animation?: string;
 }
 
 /**
@@ -61,6 +63,7 @@ function postMetadata(slug: string, { data, content }: ReturnType<typeof matter>
     lang: data.lang === "fr" ? "fr" : "en",
     category: data.category || "Notes",
     ...(data.translation ? { translation: data.translation } : {}),
+    ...(data.animation ? { animation: data.animation } : {}),
   };
 }
 
