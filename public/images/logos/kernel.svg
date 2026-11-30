@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#020403" />
+  <path
+    d="M32 7 12 17v30l20 10 20-10V17L32 7Z"
+    fill="none"
+    stroke="url(#outer)"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="4"
+  />
+  <path
+    d="m32 22-10 5v10l10 5 10-5V27l-10-5Z"
+    fill="none"
+    stroke="#f8fff9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="4"
+  />
+  <path d="M32 7v15M12 47l10-10M52 47 42 37" stroke="#39e58c" stroke-linecap="round" stroke-width="4" />
+  <defs>
+    <linearGradient id="outer" x1="32" x2="32" y1="7" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39e58c" />
+      <stop offset="1" stop-color="#0a7f45" />
+    </linearGradient>
+  </defs>
+</svg>
