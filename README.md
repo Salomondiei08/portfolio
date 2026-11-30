@@ -1,193 +1,59 @@
-# Salomon Diei - AI Engineer Portfolio
+# Salomon Diei, personal site
 
-A modern, animated portfolio website showcasing my work as an AI Engineer and Researcher. Built with Next.js 15, TypeScript, and Tailwind CSS.
+Personal site of Salomon Diei, who researches AI agents and continual learning at the DICE Lab, KOREATECH. Live at <https://salomon.reinvent-labs.com>.
 
-## 🚀 Features
+## Pages
 
-- **Responsive Design** - Fully responsive across all devices with mobile-first approach
-- **Dark/Light Mode** - Smooth theme switching with system preference detection
-- **Animated UI** - Beautiful scroll-triggered animations and smooth transitions
-- **Collapsible Sidebar** - Hover-to-expand navigation with elastic animations
-- **Interactive Chat Widget** - AI-powered chatbot for quick information
-- **Blog System** - Markdown-based blog with full MDX support
-- **App Gallery** - Showcase of vibe-coded applications
-- **Photography Gallery** - Personal photography collection
-- **Newsletter Integration** - Email subscription system
+1. `/` Home: header, research tile with the learning network animation, papers, projects, experience, writing, press, photography.
+2. `/research` Research: the goal explained by a live learning loop animation, interests, papers and talks.
+3. `/projects` Projects with screenshots.
+4. `/blog` Writing, and `/blog/[slug]` for each post (Markdown in `content/blog`).
+5. `/links` Link-in-bio page for social profiles, with its own minimal frame.
+6. `/reading`, `/events`, `/gallery/apps` are older pages kept online but not in the dock.
 
-## 🛠️ Tech Stack
+`/about` redirects to `/`.
 
-- **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **UI Components:** [shadcn/ui](https://ui.shadcn.com/)
-- **Animations:** CSS animations with IntersectionObserver
-- **Deployment:** Vercel (recommended)
+## Stack
 
-## 📦 Installation
+Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS v4 (used by `/links` and the older pages), `next/font` and `next/image`. The design system lives in `src/app/site.css` and is described in `DESIGN.md`.
 
-1. Clone the repository:
+## Where things are
 
-```bash
-git clone https://github.com/salomondiei08/portfolio.git
-cd portfolio
+```text
+src/lib/site-data.ts          All home, research and projects content
+src/lib/markdown.ts           Blog posts from content/blog
+src/app/site.css              Design tokens and components
+src/components/site/          SiteFrame, Dock, Reveal, SocialIcon, ProjectMark,
+                              LearningNetwork (home tile), LearningLoop (research)
+src/components/portfolio/     ThemeProvider, BlogNewsletterWidget, animations
 ```
 
-2. Install dependencies:
+To add a paper, project or role, edit `src/lib/site-data.ts`. To add a post, add a Markdown file in `content/blog/` with `title`, `date`, `description`, and optionally `coverImage`, `coverAlt`, `tags`, `published`.
+
+## Run it
 
 ```bash
 npm install
+npm run dev        # http://localhost:3000
 ```
 
-3. Run the development server:
+Checks:
 
 ```bash
-npm run dev
-```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## 📁 Project Structure
-
-```text
-portfolio/
-├── src/
-│   ├── app/                    # Next.js app directory
-│   │   ├── about/             # About page
-│   │   ├── blog/              # Blog pages
-│   │   ├── gallery/           # Photography & app galleries
-│   │   ├── notes/             # Quick notes
-│   │   ├── projects/          # Projects showcase
-│   │   ├── reading/           # Reading list
-│   │   ├── research/          # Research papers
-│   │   ├── layout.tsx         # Root layout
-│   │   ├── page.tsx           # Homepage
-│   │   └── globals.css        # Global styles
-│   ├── components/
-│   │   ├── portfolio/         # Custom portfolio components
-│   │   │   ├── Sidebar.tsx    # Navigation sidebar
-│   │   │   ├── ChatWidget.tsx # Interactive chatbot
-│   │   │   ├── ThemeProvider.tsx
-│   │   │   └── animations.tsx # Animation components
-│   │   └── ui/                # shadcn/ui components
-│   └── lib/                   # Utility functions
-├── public/
-│   └── images/                # Static images
-└── content/                   # Markdown content
-    ├── blog/                  # Blog posts
-    └── notes/                 # Note files
-```
-
-## 🎨 Customization
-
-### Theme Colors
-
-Edit the CSS variables in `src/app/globals.css`:
-
-```css
-:root {
-  --primary: /* Your primary color */;
-  --secondary: /* Your secondary color */;
-  /* ... */
-}
-```
-
-### Adding Blog Posts
-
-Create a new `.md` file in `content/blog/`:
-
-```markdown
----
-title: "Your Post Title"
-date: "2024-01-16"
-excerpt: "Brief description"
-tags: ["tag1", "tag2"]
----
-
-Your content here...
-```
-
-### Navigation
-
-Update navigation links in `src/components/portfolio/Sidebar.tsx`:
-
-```typescript
-const navigation = {
-  main: [
-    { name: "Home", href: "/", icon: "H" },
-    // Add your links...
-  ],
-};
-```
-
-## 🚢 Deployment
-
-### Vercel (Recommended)
-
-1. Push your code to GitHub
-2. Import your repository on [Vercel](https://vercel.com)
-3. Deploy with one click
-
-### Other Platforms
-
-Build the production bundle:
-
-```bash
+npx tsc --noEmit
+npm run lint
+npm test
 npm run build
 ```
 
-Start the production server:
+## Environment variables
 
-```bash
-npm start
-```
+| Name | Used by |
+|------|---------|
+| `BUTTONDOWN_API_KEY` | `/api/newsletter`, the newsletter signup under blog posts |
 
-## 📝 Available Scripts
+Keep it in `.env.local`, which is never committed.
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
+## Deployment
 
-## 🌟 Features in Detail
-
-### Animated Sidebar
-
-- Collapses to icons-only by default
-- Expands smoothly on hover with elastic easing
-- Shows tooltips when collapsed
-- Fully responsive for mobile devices
-
-### Chat Widget
-
-- Keyword-based response system
-- Smooth animations and typing indicators
-- Context-aware responses about experience, projects, skills, etc.
-
-### Theme System
-
-- Automatic system preference detection
-- Smooth color transitions
-- Persistent user preference
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 👤 Author
-
-Salomon DIEI
-
-- Website: <https://salomon.reinvent-labs.com>
-- GitHub: [@salomondiei08](https://github.com/salomondiei08)
-- LinkedIn: [in/salomondiei](https://linkedin.com/in/salomondiei)
-- Email: <salomondiei08@gmail.com>
-
-## 🙏 Acknowledgments
-
-- Design inspiration from [kyson.dev](https://kyson.dev/) and [shloked.com](https://www.shloked.com/)
-- UI components from [shadcn/ui](https://ui.shadcn.com/)
-- Built with [Next.js](https://nextjs.org/)
-
----
-
-Made with ❤️ by [Salomon DIEI](https://github.com/salomondiei08)
+Deployed on Vercel from the `main` branch. `next.config.js` holds the security headers and the `/about` redirect.

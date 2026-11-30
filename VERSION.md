@@ -1,5 +1,7 @@
 ## Version History
 
+- 2026-11-30: New design. Single reading column with a floating dock, Schibsted Grotesk and IBM Plex Sans through next/font, next/image everywhere. Home research tile with a learning network animation; research page explains the goal with a live learning loop. About page removed (redirects to home). Sidebar, chat widget, Futura and the green theme are gone.
+
 - 2026-10-16: Changed WhatsApp links to same-tab navigation and added copyable channel/contact fallbacks for restricted in-app browsers.
 
 - 2026-10-16: Refreshed social link colors, added the WhatsApp brand icon and replaced the community group with the AI Connect Community channel; added a standalone theme toggle.
