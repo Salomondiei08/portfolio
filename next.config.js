@@ -20,6 +20,10 @@ const nextConfig = {
       },
     ],
   },
+  // The About page was folded into the home page.
+  async redirects() {
+    return [{ source: "/about", destination: "/", permanent: true }];
+  },
   async headers() {
     return [
       {
