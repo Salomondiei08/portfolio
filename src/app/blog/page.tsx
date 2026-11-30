@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { getAllPosts } from "@/lib/markdown";
+import { getAllPosts, primaryPosts } from "@/lib/markdown";
+import { WritingList, type WritingItem } from "@/components/site/WritingList";
 import { format } from "date-fns";
 
 export const metadata = {
@@ -11,10 +11,19 @@ export const metadata = {
 };
 
 /**
- * Writing index: one row per post, newest first.
+ * Writing index: one row per article (English preferred when it exists in both languages), newest first, filterable by category.
  */
 export default function BlogPage() {
-  const posts = getAllPosts("blog");
+  const items: WritingItem[] = primaryPosts(getAllPosts("blog")).map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    description: p.description,
+    date: p.date,
+    dateLabel: format(new Date(p.date), "MMM yyyy"),
+    category: p.category,
+    lang: p.lang,
+    bilingual: Boolean(p.translation),
+  }));
 
   return (
     <>
@@ -52,21 +61,7 @@ export default function BlogPage() {
         <h1 className="reveal"><span className="ln"><span>Writing</span></span></h1>
         <p>Notes on AI agents, research and building things, in English and French.</p>
       </header>
-      {posts.length === 0 ? (
-        <p>No posts yet.</p>
-      ) : (
-        <section>
-          {posts.map((post) => (
-            <Link key={post.slug} className="post-row rv" href={`/blog/${post.slug}`}>
-              <time dateTime={post.date}>{format(new Date(post.date), "MMM yyyy")}</time>
-              <div>
-                <h3>{post.title}</h3>
-                {post.description && <p>{post.description}</p>}
-              </div>
-            </Link>
-          ))}
-        </section>
-      )}
+      {items.length === 0 ? <p>No posts yet.</p> : <WritingList items={items} />}
     </>
   );
 }

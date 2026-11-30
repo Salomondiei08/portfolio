@@ -1,13 +1,22 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { getAllPostSlugs, getPostBySlug, getAllPosts } from "@/lib/markdown";
+import { getAllPostSlugs, getPostBySlug, getAllPosts, primaryPosts, type PostMeta } from "@/lib/markdown";
 import { format } from "date-fns";
+import { fr } from "date-fns/locale";
 import { BlogNewsletterWidget } from "@/components/portfolio/BlogNewsletterWidget";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
+
+/** Interface words of an article page, in the article's own language. */
+const UI = {
+  en: { date: "MMMM d, yyyy", read: "min read", switchTo: "Lire en français", other: "fr", locale: "en-US" },
+  fr: { date: "d MMMM yyyy", read: "min de lecture", switchTo: "Read in English", other: "en", locale: "fr-FR" },
+} as const;
+
+const formatDate = (post: PostMeta) => format(new Date(post.date), UI[post.lang].date, post.lang === "fr" ? { locale: fr } : undefined);
 
 export async function generateStaticParams() {
   const slugs = getAllPostSlugs("blog");
@@ -32,7 +41,12 @@ export async function generateMetadata({ params }: Props) {
     description: post.description,
     alternates: {
       canonical: `${baseUrl}/blog/${slug}`,
+      ...(post.translation
+        ? { languages: { [post.lang]: `${baseUrl}/blog/${slug}`, [UI[post.lang].other]: `${baseUrl}/blog/${post.translation}` } }
+        : {}),
     },
+    // Drafts stay reachable by direct link for review, but out of search results.
+    ...(post.published ? {} : { robots: { index: false, follow: false } }),
     openGraph: {
       title: post.title,
       description: post.description,
@@ -40,6 +54,7 @@ export async function generateMetadata({ params }: Props) {
       publishedTime: post.date,
       url: `${baseUrl}/blog/${slug}`,
       siteName: "Salomon Diei",
+      locale: UI[post.lang].locale.replace("-", "_"),
       images: [{ url: ogImage, width: 1200, height: 630, alt: post.coverAlt || post.title }],
     },
     twitter: {
@@ -67,9 +82,10 @@ export default async function BlogPostPage({ params }: Props) {
     ? `${baseUrl}${post.coverImage}`
     : `${baseUrl}/images/salomon.JPG`;
 
-  // Fetch a few other posts to show in the sidebar (exclude current)
-  const otherPosts = getAllPosts("blog")
-    .filter((p) => p.slug !== slug)
+  const ui = UI[post.lang];
+  // Other articles, without this one or its translation.
+  const otherPosts = primaryPosts(getAllPosts("blog"))
+    .filter((p) => p.slug !== slug && p.slug !== post.translation)
     .slice(0, 3);
 
   return (
@@ -103,7 +119,8 @@ export default async function BlogPostPage({ params }: Props) {
               "@id": `${baseUrl}/blog#blog`,
             },
             ...(post.tags && post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),
-            inLanguage: "en-US",
+            inLanguage: ui.locale,
+            ...(post.translation ? { workTranslation: { "@id": `${baseUrl}/blog/${post.translation}#article` } } : {}),
             timeRequired: `PT${post.readingTime}M`,
           }),
         }}
@@ -118,18 +135,31 @@ export default async function BlogPostPage({ params }: Props) {
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
-              { "@type": "ListItem", position: 2, name: "Blog", item: `${baseUrl}/blog` },
+              { "@type": "ListItem", position: 2, name: "Writing", item: `${baseUrl}/blog` },
               { "@type": "ListItem", position: 3, name: post.title, item: `${baseUrl}/blog/${slug}` },
             ],
           }),
         }}
       />
 
-      <article className="post">
-        <Link href="/blog" className="back">Writing</Link>
+      <article className="post" lang={post.lang}>
+        <div className="post-top">
+          <Link href="/blog" className="back" lang="en">Writing</Link>
+          {post.translation && (
+            <nav className="lang-switch" aria-label={post.lang === "fr" ? "Langue" : "Language"}>
+              {(["en", "fr"] as const).map((l) =>
+                l === post.lang ? (
+                  <span key={l} aria-current="true">{l.toUpperCase()}</span>
+                ) : (
+                  <Link key={l} href={`/blog/${post.translation}`} hrefLang={l} lang={l} title={ui.switchTo}>{l.toUpperCase()}</Link>
+                ),
+              )}
+            </nav>
+          )}
+        </div>
         <header className="page-head">
           <p className="meta">
-            <time dateTime={post.date}>{format(new Date(post.date), "MMMM d, yyyy")}</time> · {post.readingTime} min read
+            <span className="cat">{post.category}</span> · <time dateTime={post.date}>{formatDate(post)}</time> · {post.readingTime} {ui.read}
           </p>
           <h1>{post.title}</h1>
           {post.description && <p>{post.description}</p>}
@@ -152,7 +182,7 @@ export default async function BlogPostPage({ params }: Props) {
           {otherPosts.map((p) => (
             <Link key={p.slug} className="post-row" href={`/blog/${p.slug}`}>
               <time dateTime={p.date}>{format(new Date(p.date), "MMM yyyy")}</time>
-              <div><h3>{p.title}</h3></div>
+              <div><h3 lang={p.lang}>{p.title}</h3><small className="cat">{p.category}</small></div>
             </Link>
           ))}
         </section>

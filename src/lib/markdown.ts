@@ -17,6 +17,12 @@ export interface PostMeta {
   tags?: string[];
   published?: boolean;
   readingTime: number;
+  /** Language of the article. Posts without one are English. */
+  lang: "en" | "fr";
+  /** Writing category shown as a filter on /blog. */
+  category: string;
+  /** Slug of the same article in the other language, if it exists. */
+  translation?: string;
 }
 
 /**
@@ -52,6 +58,9 @@ function postMetadata(slug: string, { data, content }: ReturnType<typeof matter>
     tags: data.tags || [],
     published: data.published !== false,
     readingTime: calculateReadingTime(content),
+    lang: data.lang === "fr" ? "fr" : "en",
+    category: data.category || "Notes",
+    ...(data.translation ? { translation: data.translation } : {}),
   };
 }
 
@@ -96,7 +105,33 @@ export async function getPostBySlug(type: "blog" | "notes", slug: string): Promi
   const parsed = matter(fileContents);
   const processedContent = await remark().use(remarkGfm).use(html).process(parsed.content);
 
-  return { ...postMetadata(slug, parsed), content: processedContent.toString() };
+  return { ...postMetadata(slug, parsed), content: toFigures(processedContent.toString()) };
+}
+
+/**
+ * Turn paragraphs that only hold images into figures. The markdown image title becomes the caption
+ * (`![alt](src "caption")`), and images on consecutive lines become a side-by-side gallery.
+ * Every image loads lazily so long guides do not download all screenshots up front.
+ */
+export function toFigures(htmlContent: string): string {
+  return htmlContent
+    .replace(/<p>((?:<img [^>]*>\s*)+)<\/p>/g, (_match, images: string) => {
+      const imgs = images.trim().split(/\s*(?=<img )/);
+      const captions = imgs.map((img) => img.match(/ title="([^"]*)"/)?.[1]).filter(Boolean);
+      const cls = imgs.length > 1 ? ` class="gallery"` : "";
+      const caption = captions.length ? `<figcaption>${captions.join(" · ")}</figcaption>` : "";
+      return `<figure${cls}>${imgs.join("")}${caption}</figure>`;
+    })
+    .replace(/<img /g, '<img loading="lazy" decoding="async" ');
+}
+
+/**
+ * One entry per article for lists: when an article exists in English and French, keep the English one
+ * (it links to the French version through `translation`).
+ */
+export function primaryPosts(posts: PostMeta[]): PostMeta[] {
+  const slugs = new Set(posts.map((p) => p.slug));
+  return posts.filter((p) => p.lang === "en" || !p.translation || !slugs.has(p.translation));
 }
 
 /**

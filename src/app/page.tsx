@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { format } from "date-fns";
-import { getAllPosts } from "@/lib/markdown";
+import { getAllPosts, primaryPosts } from "@/lib/markdown";
 import { experience, papers, photography, press, profile, projects, research, socials } from "@/lib/site-data";
 import { SocialIcon } from "@/components/site/SocialIcon";
 import { LearningNetwork } from "@/components/site/LearningNetwork";
@@ -9,7 +9,7 @@ import { ProjectMark } from "@/components/site/ProjectMark";
 
 /** Home: who I am, the research question, then papers, projects, experience, writing, press. */
 export default function Home() {
-  const posts = getAllPosts("blog").slice(0, 3);
+  const posts = primaryPosts(getAllPosts("blog")).slice(0, 3);
 
   return (
     <>
