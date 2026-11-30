@@ -61,8 +61,8 @@ export function LearningLoop() {
       cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, 6.283); cx.fill();
     };
     const label = (text: string, x: number, y: number) => {
-      cx.font = "500 11px ui-monospace, Menlo, monospace"; cx.textAlign = "center";
-      cx.fillStyle = "rgba(163,173,189,.8)"; cx.fillText(text, x, y);
+      cx.font = "500 12px ui-monospace, Menlo, monospace"; cx.textAlign = "center";
+      cx.fillStyle = "rgba(180,189,203,.95)"; cx.fillText(text, x, y);
     };
 
     function frame(now: number) {
@@ -155,7 +155,7 @@ export function LearningLoop() {
       label("TASK", tx, ay + 30);
       label("AGENT", ax, ay + ar + 34);
       label("MEMORY", cells[0].x + ((COLS - 1) * (cells[1].x - cells[0].x)) / 2, cells[cells.length - 1].y + 32);
-      cx.textAlign = "left"; cx.font = "500 11px ui-monospace, Menlo, monospace"; cx.fillStyle = "rgba(163,173,189,.75)";
+      cx.textAlign = "left"; cx.font = "500 12px ui-monospace, Menlo, monospace"; cx.fillStyle = "rgba(180,189,203,.9)";
       cx.fillText(`CYCLE ${String(cycle + 1).padStart(2, "0")}   TRIES ${triesFor(cycle)}   SKILLS ${skills}`, 18, 26);
 
       if (!reduce) raf = requestAnimationFrame(frame);

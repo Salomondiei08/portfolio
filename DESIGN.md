@@ -4,7 +4,7 @@ description: Personal research site. Quiet reading column, one dark research til
 colors:
   ink: "#16161a"
   page: "#fafafb"
-  muted-ink: "#64646e"
+  muted-ink: "#595963"
   rule: "#e6e6eb"
   soft: "#f1f1f4"
   tile: "#0b0d12"
@@ -41,12 +41,17 @@ typography:
     fontWeight: 600
   body:
     fontFamily: IBM Plex Sans
-    fontSize: 16px
+    fontSize: 17px
     fontWeight: 400
-    lineHeight: 1.62
+    lineHeight: 1.65
+  article:
+    fontFamily: IBM Plex Sans
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.75
   small:
     fontFamily: IBM Plex Sans
-    fontSize: 14px
+    fontSize: 14.5px
     fontWeight: 400
 rounded:
   sm: 9px
@@ -90,7 +95,7 @@ Neutral ink on an off-white page in light mode, and soft white on near-black in 
 
 ## Typography
 
-Schibsted Grotesk for the name, page titles, section labels and row titles. IBM Plex Sans for reading text. Both load through `next/font`, so there is no layout shift and no runtime request to Google. Display text reveals line by line once fonts are ready.
+Schibsted Grotesk for the name, page titles, section labels and row titles. IBM Plex Sans for reading text. Both load through `next/font`, so there is no layout shift and no runtime request to Google. Display text reveals line by line once fonts are ready. Body text is 17 px, blog posts 18 px at about 68 characters per line. No reading text goes below 13.5 px. Headings use `text-wrap: balance` and paragraphs use `text-wrap: pretty`.
 
 ## Layout
 
@@ -117,3 +122,4 @@ Rounded rectangles everywhere: 9 to 11 px for buttons and logo marks, 16 px for 
 5. Don't add Instagram anywhere on the site.
 6. Don't bring back the sidebar, the chat widget, Futura or the green theme.
 7. Don't use em dashes in headings or UI copy.
+8. Don't let text drop below WCAG AA contrast, including the dimmed loop captions (currently 5.7:1).
