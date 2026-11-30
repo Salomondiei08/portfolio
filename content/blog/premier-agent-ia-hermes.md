@@ -1,10 +1,13 @@
 ---
 title: "Comment mettre en place ton premier agent IA avec Hermes"
 date: "2026-06-28"
-description: "Un guide pratique pour passer du chatbot à l'agent autonome — même si tu n'es pas développeur."
+description: "Un guide pratique pour passer du chatbot à l'agent autonome, même si tu n'es pas développeur."
 tags: ["IA", "Agents", "Hermes", "Tutoriel", "Automatisation"]
-coverImage: "/images/blog/8.png"
-coverAlt: "Configuration de Hermes agent IA"
+category: "Guides"
+lang: "fr"
+translation: "first-ai-agent-hermes"
+coverImage: "/images/blog/hermes/cover.webp"
+coverAlt: "Hermes, l'agent IA, connecté à Telegram"
 published: true
 ---
 
@@ -76,24 +79,28 @@ Pour un vrai usage, tu veux un **VPS** — un serveur dans le cloud. L'agent tou
 
 Deux options que je recommande :
 
-**Hostinger** — tu déploies en un clic via leur marketplace.
-👉 [hostinger.com/applications/hermes-agent](https://www.hostinger.com/applications/hermes-agent)
+**Hostinger** — tu déploies en un clic via leur marketplace.\
+👉 [hostinger.com/applications/hermes-agent](https://www.hostinger.com/applications/hermes-agent)\
 ~14 $/mois, ou ~5,8 $/mois en annuel.
 
-**Hetzner** — beaucoup moins cher, sans engagement, mais faut faire la config toi-même.
-👉 [hetzner.com/cloud/cost-optimized](https://www.hetzner.com/cloud/cost-optimized)
+**Hetzner** — beaucoup moins cher, sans engagement, mais faut faire la config toi-même.\
+👉 [hetzner.com/cloud/cost-optimized](https://www.hetzner.com/cloud/cost-optimized)\
 À partir de 6 €/mois (~4 000 XOF).
 
-Pour te connecter au serveur après l'achat :
+Sur Hostinger, tu choisis l'offre Hermes Agent, un plan VPS, et tu valides le panier :
 
-![Connexion serveur](/images/blog/1.png)
-![Connexion serveur](/images/blog/2.png)
-![Connexion serveur](/images/blog/3.png)
+![Page Hermes Agent sur Hostinger](/images/blog/hermes/hostinger.webp "L'offre Hermes Agent en un clic sur Hostinger")
+
+![Plans VPS Hostinger](/images/blog/hermes/hostinger-plans.webp "Le plan KVM 2 suffit largement")
+![Panier Hostinger](/images/blog/hermes/hostinger-cart.webp "Le panier, avec Hermes Agent pré-installé")
+
+Sur Hetzner, tu prends un serveur Cloud parmi les offres « cost-optimized » :
+
+![Offres Cloud Hetzner](/images/blog/hermes/hetzner.webp "Les serveurs Cloud Hetzner, à partir de 6 € par mois")
+
+Pour te connecter au serveur après l'achat, ces vidéos montrent chaque étape :
 
 - Hetzner : [youtube.com/watch?v=RP8ejknhrcE](https://www.youtube.com/watch?v=RP8ejknhrcE)
-
-![Hetzner](/images/blog/4.png)
-
 - Hostinger : [youtube.com/watch?v=TkT_B_S6wNY](https://www.youtube.com/watch?v=TkT_B_S6wNY)
 
 > Tu veux juste tester en local ? Tu peux passer directement à l'étape suivante.
@@ -113,9 +120,7 @@ Deux façons de faire :
 curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 ```
 
-![Installation](/images/blog/5.png)
-![Installation](/images/blog/6.png)
-![Installation](/images/blog/7.png)
+![Installation de Hermes dans le terminal](/images/blog/hermes/install.webp "Le script vérifie Python, Git et Node.js, puis installe Hermes")
 
 > Tu peux aussi demander à **Claude Code** de faire toute l'installation à ta place. 🙈
 
@@ -132,50 +137,53 @@ Hermes a besoin d'un LLM pour fonctionner. Quelques options :
 
 Moi j'utilise **DeepSeek v3 via OpenRouter** — très bon et beaucoup moins cher.
 
----
+![Choix du fournisseur de modèle](/images/blog/hermes/provider.webp "Pendant l'installation, Hermes te demande quel fournisseur utiliser")
+![OpenRouter](/images/blog/hermes/openrouter.webp "OpenRouter donne accès à plus de 400 modèles avec une seule clé")
 
-![Configuration LLM](/images/blog/8.png)
+---
 
 ### Connecter Telegram
 
 Par défaut tu parles à Hermes via l'app ou le terminal. Mais tu peux aussi le connecter à Telegram, Discord, etc. Je recommande l'un des deux.
 
-On configure **Telegram** :
+On configure **Telegram**. Dans la liste des plateformes, coche Telegram avec Espace puis valide avec Entrée :
+
+![Choix des plateformes](/images/blog/hermes/platforms.webp "Hermes peut parler sur plus de vingt plateformes")
 
 **1. Créer un bot**
 
 Envoie un message à **@BotFather** sur Telegram, tape `/newbot`, donne un nom puis un identifiant qui se termine par `bot`. Il te donnera un **Bot Token** — copie-le.
 
-![BotFather](/images/blog/9.png)
-![Bot Token](/images/blog/10.png)
+![Création du bot avec BotFather](/images/blog/hermes/botfather.webp "/newbot, un nom, un identifiant qui finit par bot, et BotFather te donne le token")
 
 **2. Connecter le token à Hermes**
 
 Tu colles le token dans le champ prévu dans la config de Hermes, tu confirmes.
 
-![Token Hermes](/images/blog/11.png)
-![Configuration](/images/blog/12.png)
-![Confirmation](/images/blog/13.png)
+![Token Telegram dans Hermes](/images/blog/hermes/telegram-token.webp "Choisis l'option 2 (Manual) et colle le token")
+![Service Telegram installé](/images/blog/hermes/telegram-done.webp "Hermes installe le service et le lance au démarrage")
 
 **3. Sélectionner les outils**
 
 Laisse par défaut pour commencer.
 
-![Outils](/images/blog/14.png)
+![Configuration des outils](/images/blog/hermes/tools.webp "Les outils par défaut suffisent pour commencer")
 
 **4. Vérification**
 
 Écris un message à ton bot sur Telegram. Il te demande un code — tu copies juste la commande dans ton terminal.
 
-🎉 C'est bon, l'agent tourne.
+![Code d'appairage dans Telegram](/images/blog/hermes/telegram-pairing.webp "Le bot te donne une commande d'appairage à lancer dans le terminal")
 
-![Agent opérationnel](/images/blog/15.png)
+🎉 C'est bon, l'agent tourne.
 
 ---
 
 ## Installer Oh My Hermes
 
 [Oh My Hermes](https://github.com/Salomondiei08/oh-my-hermes) c'est un workflow de planification qui rend Hermes bien plus structuré. N'oublie pas de mettre une ⭐ sur le repo !
+
+![Le dépôt Oh My Hermes sur GitHub](/images/blog/hermes/oh-my-hermes.webp "Oh My Hermes sur GitHub")
 
 L'installation est vraiment simple — t'envoies juste ça à ton agent :
 
