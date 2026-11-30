@@ -1,17 +1,12 @@
 ---
-title: "9 Days in China — What Shenzhen Taught Me About the Future of Technology and Building Things"
+title: "9 Days in China: What Shenzhen Taught Me About the Future of Technology and Building Things"
 date: "2026-01-31"
 description: "From cashless payments to drone deliveries, here’s why this trip completely changed my perspective."
 tags: ["China", "Shenzhen", "Travel", "Technology", "AI", "Hardware"]
 coverImage: "/images/blog/ai-ad-shenzen.webp"
 coverAlt: "AI advertisement at the Shenzhen airport"
+category: "Field notes"
 published: true
----
-
-# 9 Days in China — What Shenzhen Taught Me About the Future of Technology and Building Things
-
-*From cashless payments to drone deliveries, here’s why this trip completely changed my perspective.*
-
 ---
 
 ## Arrival — First impression: AI everywhere

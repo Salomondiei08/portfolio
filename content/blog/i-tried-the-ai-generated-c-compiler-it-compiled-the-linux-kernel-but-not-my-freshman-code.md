@@ -3,10 +3,9 @@ title: "I Tried the AI-Generated C Compiler (It Compiled the Linux Kernel, But N
 date: "2026-02-14"
 description: "I tested Anthropic's AI-generated C compiler on an old C project and learned where it shines, where it breaks, and why Docker helped."
 tags: ["AI", "Compilers", "Rust", "C", "Docker", "Anthropic"]
+category: "Experiments"
 published: true
 ---
-
-# I Tried the AI-Generated C Compiler (It Compiled the Linux Kernel, But Not My Freshman Code)
 
 So Anthropic just dropped something wild: a [fully functional C compiler written entirely by Claude Opus 4.6](https://www.anthropic.com/engineering/building-c-compiler). Not "Claude helped write it" or "Claude generated boilerplate." No—16 parallel Claude instances churned out 100,000 lines of Rust over two weeks, consumed $20,000 in API credits, and somehow produced a compiler that can build the Linux kernel.
 
