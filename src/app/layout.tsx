@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Sans, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
-import { SiteShell } from "@/components/portfolio/SiteShell";
+import "./site.css";
 import { ThemeProvider } from "@/components/portfolio/ThemeProvider";
+import { SiteFrame } from "@/components/site/SiteFrame";
+
+// Self-hosted by next/font: no request to Google at runtime, no layout shift.
+const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
+const schibsted = Schibsted_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-schibsted", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Salomon Diei | AI Engineer & Autonomous Agents Researcher",
-  description: "Salomon Diei, AI researcher at KOREATECH working on memory for autonomous agents. Former CTO at Sikili, Google Cloud Certified, GKS Scholar based in South Korea.",
+  title: "Salomon Diei | AI agents and continual learning",
+  description: "Salomon Diei researches AI agents and continual learning at the DICE Lab, KOREATECH: how agents get better at their tasks the more they work.",
   metadataBase: new URL("https://salomon.reinvent-labs.com"),
   authors: [{ name: "Salomon Diei", url: "https://github.com/salomondiei08" }],
   creator: "Salomon Diei",
@@ -14,8 +20,8 @@ export const metadata: Metadata = {
     canonical: "https://salomon.reinvent-labs.com",
   },
   openGraph: {
-    title: "Salomon Diei | AI Engineer & Autonomous Agents Researcher",
-    description: "AI researcher working on memory for autonomous agents: how agents retain, retrieve and learn from experience across sessions.",
+    title: "Salomon Diei | AI agents and continual learning",
+    description: "I research AI agents and continual learning at the DICE Lab, KOREATECH.",
     type: "website",
     locale: "en_US",
     url: "https://salomon.reinvent-labs.com",
@@ -25,14 +31,14 @@ export const metadata: Metadata = {
         url: "https://salomon.reinvent-labs.com/images/salomon.JPG",
         width: 1200,
         height: 630,
-        alt: "Salomon Diei - AI Engineer & Researcher",
+        alt: "Salomon Diei",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Salomon Diei | AI Engineer & Researcher",
-    description: "AI researcher focused on memory for autonomous agents and efficient AI systems.",
+    title: "Salomon Diei | AI agents and continual learning",
+    description: "I research AI agents and continual learning at the DICE Lab, KOREATECH.",
     images: ["https://salomon.reinvent-labs.com/images/salomon.JPG"],
   },
   robots: {
@@ -58,8 +64,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Do NOT set maximumScale or userScalable=false — Google penalises sites that block pinch-zoom.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0d10" },
   ],
 };
 
@@ -69,7 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${plex.variable} ${schibsted.variable}`} suppressHydrationWarning>
       <head>
         {/* Blocking theme script — runs before any CSS/render to prevent dark/light flash.
             Reads localStorage and sets the class on <html> before React hydrates. */}
@@ -95,12 +101,12 @@ export default function RootLayout({
               sameAs: [
                 "https://github.com/salomondiei08",
                 "https://linkedin.com/in/salomondiei",
-                "https://www.facebook.com/salomon.diei/",
-                "https://www.instagram.com/salomon.codes/",
+                "https://scholar.google.com/citations?user=bIQ_LpQAAAAJ",
+                "https://orcid.org/0009-0008-5141-5624",
                 "https://www.tiktok.com/@salomondiei",
                 "https://www.youtube.com/@Reinvent-Labs",
               ],
-              jobTitle: "AI Engineer & Researcher",
+              jobTitle: "AI researcher",
               worksFor: {
                 "@type": "EducationalOrganization",
                 name: "Korea University of Technology and Education",
@@ -118,6 +124,9 @@ export default function RootLayout({
                 },
               ],
               knowsAbout: [
+                "AI agents",
+                "Continual learning",
+                "Agent memory",
                 "Artificial Intelligence",
                 "Machine Learning",
                 "Flutter Development",
@@ -153,7 +162,7 @@ export default function RootLayout({
               "@id": "https://salomon.reinvent-labs.com/#website",
               name: "Salomon Diei",
               url: "https://salomon.reinvent-labs.com",
-              description: "AI Engineer and autonomous agents researcher. Writing about AI, machine learning, and building intelligent systems.",
+              description: "Salomon Diei researches AI agents and continual learning at the DICE Lab, KOREATECH.",
               author: {
                 "@type": "Person",
                 "@id": "https://salomon.reinvent-labs.com/#person",
@@ -165,7 +174,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased min-h-screen">
         <ThemeProvider>
-          <SiteShell>{children}</SiteShell>
+          <SiteFrame>{children}</SiteFrame>
         </ThemeProvider>
       </body>
     </html>

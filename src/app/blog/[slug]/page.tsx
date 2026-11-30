@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { getAllPostSlugs, getPostBySlug, getAllPosts } from "@/lib/markdown";
-import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { BlogNewsletterWidget } from "@/components/portfolio/BlogNewsletterWidget";
 
@@ -53,9 +52,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 /**
- * Individual blog post page.
- * Desktop: two-column layout — prose content (left) + sticky sidebar (right).
- * Mobile: single column with newsletter below the article.
+ * Individual blog post page: one reading column, newsletter and more posts after the article.
  */
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
@@ -73,7 +70,7 @@ export default async function BlogPostPage({ params }: Props) {
   // Fetch a few other posts to show in the sidebar (exclude current)
   const otherPosts = getAllPosts("blog")
     .filter((p) => p.slug !== slug)
-    .slice(0, 4);
+    .slice(0, 3);
 
   return (
     <>
@@ -128,121 +125,38 @@ export default async function BlogPostPage({ params }: Props) {
         }}
       />
 
-      <div className="max-w-6xl mx-auto">
-        {/* Back link — padded to meet 44px touch target minimum */}
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors mb-8 py-2"
-        >
-          ← Back to Blog
-        </Link>
-
-        {/* Cover image — full width above the columns */}
+      <article className="post">
+        <Link href="/blog" className="back">Writing</Link>
+        <header className="page-head">
+          <p className="meta">
+            <time dateTime={post.date}>{format(new Date(post.date), "MMMM d, yyyy")}</time> · {post.readingTime} min read
+          </p>
+          <h1>{post.title}</h1>
+          {post.description && <p>{post.description}</p>}
+        </header>
         {post.coverImage && (
-          <div className="relative w-full aspect-[2/1] overflow-hidden rounded-xl border border-border bg-secondary/40 mb-8 shadow-lg shadow-black/10">
-            <Image
-              src={post.coverImage}
-              alt={post.coverAlt || post.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 1024px"
-              priority
-            />
+          <div className="cover">
+            <Image src={post.coverImage} alt={post.coverAlt || post.title} fill sizes="(max-width: 760px) 100vw, 720px" priority />
           </div>
         )}
+        <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.content }} />
+      </article>
 
-        {/* Article header */}
-        <header className="mb-8 pb-8 border-b border-border">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
-            <time dateTime={post.date}>
-              {format(new Date(post.date), "MMMM d, yyyy")}
-            </time>
-            <span>·</span>
-            <span>{post.readingTime} min read</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight mb-4">
-            {post.title}
-          </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-            {post.description}
-          </p>
-          {post.tags && post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-4">
-              {post.tags.map((tag) => (
-                <Badge key={tag} variant="secondary">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-          )}
-        </header>
-
-        {/* Two-column content layout on desktop */}
-        <div className="lg:grid lg:grid-cols-[1fr_272px] lg:gap-12">
-
-          {/* Article prose */}
-          <div
-            className="blog-content min-w-0"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
-
-          {/* Sticky sidebar — desktop only */}
-          <aside className="hidden lg:block">
-            <div className="sticky top-8 space-y-6">
-              {/* Newsletter */}
-              <BlogNewsletterWidget />
-
-              {/* More posts */}
-              {otherPosts.length > 0 && (
-                <div className="rounded-xl border border-border bg-card p-5 space-y-3">
-                  <p className="font-semibold text-sm">More posts</p>
-                  <ul className="space-y-3">
-                    {otherPosts.map((p) => (
-                      <li key={p.slug}>
-                        <Link
-                          href={`/blog/${p.slug}`}
-                          className="group block space-y-0.5"
-                        >
-                          <span className="text-sm font-medium group-hover:text-primary transition-colors line-clamp-2 leading-snug">
-                            {p.title}
-                          </span>
-                          <span className="text-xs text-muted-foreground">
-                            {format(new Date(p.date), "MMM d, yyyy")} · {p.readingTime} min
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </aside>
-        </div>
-
-        {/* Mobile: newsletter + more posts below the article */}
-        <div className="lg:hidden mt-12 space-y-6">
-          <BlogNewsletterWidget />
-          {otherPosts.length > 0 && (
-            <div className="rounded-xl border border-border bg-card p-5 space-y-3">
-              <p className="font-semibold text-sm">More posts</p>
-              <ul className="space-y-3">
-                {otherPosts.map((p) => (
-                  <li key={p.slug}>
-                    <Link
-                      href={`/blog/${p.slug}`}
-                      className="group block"
-                    >
-                      <span className="text-sm font-medium group-hover:text-primary transition-colors line-clamp-2">
-                        {p.title}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
+      <div className="post-after">
+        <BlogNewsletterWidget />
       </div>
+
+      {otherPosts.length > 0 && (
+        <section className="section">
+          <div className="section-head"><span>More writing</span><Link href="/blog">All posts</Link></div>
+          {otherPosts.map((p) => (
+            <Link key={p.slug} className="post-row" href={`/blog/${p.slug}`}>
+              <time dateTime={p.date}>{format(new Date(p.date), "MMM yyyy")}</time>
+              <div><h3>{p.title}</h3></div>
+            </Link>
+          ))}
+        </section>
+      )}
     </>
   );
 }

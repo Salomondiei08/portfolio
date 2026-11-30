@@ -3,27 +3,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Futura-inspired font stack */
-@font-face {
-  font-family: 'Futura';
-  src: local('Futura'), local('Futura-Medium'), local('FuturaPT-Medium');
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Futura';
-  src: local('Futura Bold'), local('Futura-Bold'), local('FuturaPT-Bold');
-  font-weight: 700;
-  font-style: normal;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* Futura everywhere: it is the site's typeface */
-  --font-sans: 'Futura', 'Century Gothic', 'Trebuchet MS', sans-serif;
-  --font-display: var(--font-sans);
+  /* Fonts come from next/font in layout.tsx: Plex for reading, Schibsted Grotesk for headings */
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-display: var(--font-schibsted), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -67,72 +52,72 @@
 :root,
 .light {
   --radius: 0.625rem;
-  --background: #fafafa;
-  --foreground: #0a0a0a;
+  --background: #fafafb;
+  --foreground: #16161a;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #16161a;
   --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
-  --primary: #16a34a;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #0a0a0a;
-  --muted: #f4f4f5;
-  --muted-foreground: #5c5c64;
-  --accent: #dcfce7;
-  --accent-foreground: #166534;
+  --popover-foreground: #16161a;
+  --primary: #16161a;
+  --primary-foreground: #fafafb;
+  --secondary: #f1f1f4;
+  --secondary-foreground: #16161a;
+  --muted: #f1f1f4;
+  --muted-foreground: #64646e;
+  --accent: #e8f3ff;
+  --accent-foreground: #16161a;
   --destructive: #ef4444;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #16a34a;
-  --chart-1: #16a34a;
-  --chart-2: #22c55e;
-  --chart-3: #4ade80;
-  --chart-4: #86efac;
-  --chart-5: #bbf7d0;
+  --border: #e6e6eb;
+  --input: #e6e6eb;
+  --ring: #4c8dff;
+  --chart-1: #4c8dff;
+  --chart-2: #7cc4ff;
+  --chart-3: #7ee0a3;
+  --chart-4: #64646e;
+  --chart-5: #e6e6eb;
   --sidebar: #ffffff;
-  --sidebar-foreground: #0a0a0a;
-  --sidebar-primary: #16a34a;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f4f4f5;
-  --sidebar-accent-foreground: #0a0a0a;
-  --sidebar-border: #e4e4e7;
-  --sidebar-ring: #16a34a;
+  --sidebar-foreground: #16161a;
+  --sidebar-primary: #16161a;
+  --sidebar-primary-foreground: #fafafb;
+  --sidebar-accent: #f1f1f4;
+  --sidebar-accent-foreground: #16161a;
+  --sidebar-border: #e6e6eb;
+  --sidebar-ring: #4c8dff;
 }
 
 /* Dark mode */
 .dark {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
-  --card: #161616;
-  --card-foreground: #fafafa;
-  --popover: #161616;
-  --popover-foreground: #fafafa;
-  --primary: #22c55e;
-  --primary-foreground: #0a0a0a;
-  --secondary: #1e1e1e;
-  --secondary-foreground: #fafafa;
-  --muted: #262626;
-  --muted-foreground: #b8b8bf;
-  --accent: #166534;
-  --accent-foreground: #fafafa;
+  --background: #0c0d10;
+  --foreground: #ecedf1;
+  --card: #121419;
+  --card-foreground: #ecedf1;
+  --popover: #121419;
+  --popover-foreground: #ecedf1;
+  --primary: #ecedf1;
+  --primary-foreground: #0c0d10;
+  --secondary: #17191e;
+  --secondary-foreground: #ecedf1;
+  --muted: #17191e;
+  --muted-foreground: #9a9ca8;
+  --accent: #17233a;
+  --accent-foreground: #ecedf1;
   --destructive: #ef4444;
-  --border: #313131;
-  --input: #313131;
-  --ring: #22c55e;
-  --chart-1: #22c55e;
-  --chart-2: #16a34a;
-  --chart-3: #15803d;
-  --chart-4: #166534;
-  --chart-5: #14532d;
-  --sidebar: #1c1c1c;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: #22c55e;
-  --sidebar-primary-foreground: #0a0a0a;
-  --sidebar-accent: #1e1e1e;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: #313131;
-  --sidebar-ring: #22c55e;
+  --border: #24262d;
+  --input: #24262d;
+  --ring: #7cc4ff;
+  --chart-1: #7cc4ff;
+  --chart-2: #7ee0a3;
+  --chart-3: #4c8dff;
+  --chart-4: #9a9ca8;
+  --chart-5: #24262d;
+  --sidebar: #121419;
+  --sidebar-foreground: #ecedf1;
+  --sidebar-primary: #ecedf1;
+  --sidebar-primary-foreground: #0c0d10;
+  --sidebar-accent: #17191e;
+  --sidebar-accent-foreground: #ecedf1;
+  --sidebar-border: #24262d;
+  --sidebar-ring: #7cc4ff;
 }
 
 @layer base {
@@ -140,8 +125,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    /* 17px base: every size on the site scales up slightly for easier reading */
-    font-size: 106.25%;
+    font-size: 100%;
   }
   body {
     @apply bg-background text-foreground antialiased;
