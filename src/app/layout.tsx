@@ -4,6 +4,7 @@ import "./globals.css";
 import "./site.css";
 import { ThemeProvider } from "@/components/portfolio/ThemeProvider";
 import { SiteFrame } from "@/components/site/SiteFrame";
+import { PortfolioAnalytics } from "@/components/site/PortfolioAnalytics";
 
 // Self-hosted by next/font: no request to Google at runtime, no layout shift.
 const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
@@ -176,6 +177,7 @@ export default function RootLayout({
         <ThemeProvider>
           <SiteFrame>{children}</SiteFrame>
         </ThemeProvider>
+        {process.env.VERCEL_ENV === "production" && <PortfolioAnalytics />}
       </body>
     </html>
   );

@@ -42,9 +42,9 @@ export function BlogNewsletterWidget() {
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
-          You&apos;re subscribed!
+          Check your inbox
         </div>
-        <p className="text-xs text-muted-foreground">Thanks for joining. New posts go straight to your inbox.</p>
+        <p className="text-xs text-muted-foreground">If you’re new to the newsletter, use the confirmation email to finish signing up.</p>
       </div>
     );
   }
@@ -59,6 +59,8 @@ export function BlogNewsletterWidget() {
       <form onSubmit={handleSubmit} className="space-y-2">
         <input
           type="email"
+          aria-label="Email address"
+          maxLength={254}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="your@email.com"
@@ -68,7 +70,7 @@ export function BlogNewsletterWidget() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="w-full px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 disabled:opacity-50 transition-colors"
+          className="min-h-11 w-full px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 disabled:opacity-50 transition-colors"
         >
           {status === "loading" ? "Subscribing..." : "Subscribe"}
         </button>

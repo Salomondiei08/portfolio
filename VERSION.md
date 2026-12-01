@@ -1,3 +1,8 @@
+## 2026-12-01 — Portfolio analytics and newsletter
+
+- Added Vercel Web Analytics to production pages and retained consented referral tracking on `/links`.
+- Connected the article newsletter form to Buttondown and clarified that new readers confirm by email.
+
 ## Version History
 
 - 2026-12-01: Each article opens with its own animation instead of a static cover: the Hermes agent calling its tools, the AI-written compiler passing the kernel and failing the freshman code, self-attention over a sentence, and Shenzhen at night. Cover images remain for link previews.
