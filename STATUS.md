@@ -41,3 +41,10 @@ analytics payload omitted the test query string and fragment. Newsletter
 input validation returned HTTP 400 in production and a valid-shaped request
 returned HTTP 503 because the production key is missing. Local mocked API and
 mobile form checks passed. Previous deployment: `dpl_FdjC1jFupsS3vyVjyJ3n4f3LSy4A`.
+
+2026-12-01: Vercel deployment `dpl_2GSQfBVzjz3FExb7nYWgV3XWrnZk` runs
+`44c4caf`. Verified all 13 sitemap URLs, canonical URLs, Google Scholar links,
+the restored SQE citation tags and byte-identical PDF, crawler access, and
+the absence of Instagram links on the updated pages. Local and production
+Chrome checks passed at 320, 390, and 1280 px in both themes. Search ranking
+and recrawl are pending. Previous deployment: `dpl_FwnoxJ1KTr5ZYJJC1xHDLFNxNPEu`.
