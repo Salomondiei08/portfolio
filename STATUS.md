@@ -50,3 +50,9 @@ the restored SQE citation tags and byte-identical PDF, crawler access, and
 the absence of Instagram links on the updated pages. Local and production
 Chrome checks passed at 320, 390, and 1280 px in both themes. Search ranking
 and recrawl are pending. Previous deployment: `dpl_FwnoxJ1KTr5ZYJJC1xHDLFNxNPEu`.
+
+2026-12-01: Vercel deployment `dpl_9BwDeYvLnEkCthqzfyh3UE63w1we` serves
+`728e20b`. Verified the public arXiv link on the homepage, Research, and
+the SQE paper page. The paper page includes the arXiv identifier in its
+citation and structured data. Vercel build, local typecheck, lint, and all
+14 tests passed. Previous deployment: `dpl_2GSQfBVzjz3FExb7nYWgV3XWrnZk`.
