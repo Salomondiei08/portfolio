@@ -2,22 +2,21 @@ import type { Metadata } from "next";
 import { Onest, Unbounded } from "next/font/google";
 import Image from "next/image";
 import type { ComponentType } from "react";
-import { Globe, Mail } from "lucide-react";
+import { ArrowUpRight, Globe, Mail } from "lucide-react";
 import { FacebookIcon, InstagramIcon, LinkedInIcon, TelegramIcon, TikTokIcon, YouTubeIcon } from "./BrandIcons";
 import styles from "./links.module.css";
 import { WhatsAppHelp } from "./WhatsAppHelp";
+import { LinksAnalytics } from "./LinksAnalytics";
 
 /*
- * Bio-link page (s.reinvent-labs.com), opened from a TikTok or Instagram bio on a phone.
- * Rule: everything that matters fits on one phone screen, no scrolling. Only what makes
- * people act stays: who this is, the academy (one main button, the paid courses as names),
- * the community, the networks, a partnership link. The WhatsApp help sits below the fold.
- * Type: Unbounded for display, Onest for text. Colour: the Reinvent Labs logo green.
+ * Mobile bio page: a compact Academy catalogue and one primary action.
+ * Keep campaign labels stable when editing copy so attribution remains comparable.
  */
 const display = Unbounded({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-links-display" });
 const text = Onest({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-links-text" });
 
 const ACADEMY = "https://academy.reinvent-labs.com";
+const academyReferral = "?utm_source=portfolio&utm_medium=referral&utm_campaign=bio_links";
 const whatsappChannelUrl = "https://whatsapp.com/channel/0029Vabuc5aCMY0MaUTXzJ1F";
 /** Invite link of the AI Connect community group on Telegram (no member limit, unlike WhatsApp groups). */
 const telegramGroupUrl = "https://t.me/+v3gpomcWB4RjMjU0";
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://salomon.reinvent-labs.com/links" },
   openGraph: {
     title: "Salomon Diei | Liens",
-    description: "Apprends l'IA avec Reinvent Labs Academy. La première formation est gratuite.",
+    description: "Crée tes applis et tes agents avec l’IA. Découvre aussi un cours gratuit pour démarrer.",
     url: "https://salomon.reinvent-labs.com/links",
     type: "profile",
     images: [{ url: "https://salomon.reinvent-labs.com/images/salomon-social-profile.jpg", width: 720, height: 720, alt: "Salomon Diei" }],
@@ -36,16 +35,16 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Salomon Diei | Liens",
-    description: "Apprends l'IA avec Reinvent Labs Academy. La première formation est gratuite.",
+    description: "Crée tes applis et tes agents avec l’IA. Découvre aussi un cours gratuit pour démarrer.",
     images: ["https://salomon.reinvent-labs.com/images/salomon-social-profile.jpg"],
   },
 };
 
-/** The paid courses, each with what it teaches in a few words and its launch price (was 50 000). */
+/** Outcomes reflect the published programmes; checkout stays on each course page. */
 const courses = [
-  { name: "Vibe Coder Pro", kind: "Crée ton appli ou ton SaaS comme un pro, sans savoir coder", price: "35 000 FCFA", href: `${ACADEMY}/cours/vibe-coder-pro` },
-  { name: "AI Agent Builder", kind: "Crée et déploie de vrais agents en production", price: "35 000 FCFA", href: `${ACADEMY}/cours/ai-agent-builder` },
-  { name: "AI in Business", kind: "Utilise l'IA pour accélérer ton business", price: "35 000 FCFA", href: `${ACADEMY}/cours/ai-in-business` },
+  { name: "Vibe Coder Pro", kind: "Crée et publie ton appli avec l’IA.", price: "35 000 FCFA", href: `${ACADEMY}/cours/vibe-coder-pro${academyReferral}&utm_content=course_vibe_coder_pro` },
+  { name: "AI Agent Builder", kind: "Ton agent WhatsApp, relié à tes documents.", price: "35 000 FCFA", href: `${ACADEMY}/cours/ai-agent-builder${academyReferral}&utm_content=course_ai_agent_builder` },
+  { name: "AI in Business", kind: "Crée tes contenus et prépare tes relances.", price: "35 000 FCFA", href: `${ACADEMY}/cours/ai-in-business${academyReferral}&utm_content=course_ai_in_business` },
 ];
 
 type SocialLink = { name: string; href: string; icon: ComponentType<{ className?: string }> };
@@ -76,36 +75,40 @@ export default function LinksPage() {
         </div>
       </header>
 
-      {/* The academy: the one big block, one main action. */}
       <section aria-labelledby="academy" className={`${styles.academy} mt-5`}>
-        <p className={styles.academyName}>
-          <Image src="/images/reinvent-labs-mark.png" alt="" width={24} height={24} className="h-6 w-6" />
+        <h2 id="academy" className={styles.academyName}>
+          <Image src="/images/reinvent-labs-mark.png" alt="" width={24} height={24} className="h-6 w-6 shrink-0" />
           Reinvent Labs Academy
-        </p>
-        <h2 id="academy" className={styles.headline}>
-          Apprends l&apos;IA en pratique.
         </h2>
-        {/* Paid courses first, so people see what they get; the free course is the button at the end. */}
+        <p className={styles.paidNote}>Précommande, accès à vie.</p>
         <ul className={styles.courseList}>
           {courses.map((c) => (
             <li key={c.href}>
               <a href={c.href} {...external} className={`${styles.courseRow} ${focus}`}>
-                <span className="min-w-0">
-                  <span className={styles.courseName}>{c.name}</span>
-                  <span className={styles.courseKind}>{c.kind}</span>
-                </span>
-                <span className={styles.priceBox} aria-label={`${c.price} au lieu de 50 000 FCFA`}>
-                  <s className={styles.priceWas}>50 000</s>
+                <span className={styles.courseHeader}>
+                  <span className={styles.courseName}>{c.name} <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" /></span>
                   <span className={styles.price}>{c.price}</span>
                 </span>
+                <span className={styles.courseKind}>{c.kind}</span>
               </a>
             </li>
           ))}
         </ul>
-        <a href={`${ACADEMY}/cours/etre-plus-productif-grace-a-l-ia`} {...external} className={`${styles.cta} ${focus}`}>
-          Commencer gratuitement
-        </a>
-        <p className={styles.ctaNote}>Ton premier cours est offert.</p>
+
+        <section aria-labelledby="free-course" className={styles.freeCourse}>
+          {/* Plain heading, not a link: the button below is the one way into the free course. */}
+          <div className={styles.freeHeading}>
+            <h3 id="free-course" className={styles.courseName}>AI Fundamentals</h3>
+            <span className={styles.price}>Gratuit</span>
+          </div>
+          <p className={styles.freeDescription}>Les bases de l’IA avec ChatGPT, Claude et Gemini. Nouvelle version en ligne.</p>
+          <a href={`${ACADEMY}/cours/ai-fundamentals${academyReferral}&utm_content=start_free`} {...external} className={`${styles.cta} ${focus}`}>
+            Commencer la formation gratuite <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </a>
+          <a href={`${ACADEMY}/cours/etre-plus-productif-grace-a-l-ia${academyReferral}&utm_content=course_productivity`} {...external} className={`${styles.freeAlso} ${focus}`}>
+            Aussi gratuit : Productivité avec l’IA <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+          </a>
+        </section>
       </section>
 
       {/* The community: two doors, one row. */}
@@ -148,6 +151,7 @@ export default function LinksPage() {
       <div className={styles.help}>
         <WhatsAppHelp channelUrl={whatsappChannelUrl} phone="+2250152375828" />
       </div>
+      <LinksAnalytics />
     </div>
   );
 }

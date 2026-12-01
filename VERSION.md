@@ -6,6 +6,16 @@
 
 - 2026-11-30: New design. Single reading column with a floating dock, Schibsted Grotesk and IBM Plex Sans through next/font, next/image everywhere. Home research tile with a learning network animation; research page explains the goal with a live learning loop. About page removed (redirects to home). Sidebar, chat widget, Futura and the green theme are gone.
 
+- 2026-11-18: Prepared consent-based visit, source and social-link click analytics for `/links`, using a dedicated GA4 property and fixed destination labels.
+
+- 2026-11-16: Put paid programmes first and condensed their benefits; moved the clearly labelled free course to the end of the bio-page Academy block.
+
+- 2026-11-16: Clarified the free course's learning outcomes and dedicated entry button; paid programmes explain concrete projects and their preorder terms with explicit programme links.
+
+- 2026-11-16: Simplified the Academy bio-page block with compact course descriptions, neutral current prices and one main action; removed discount badges and repetitive sales copy while preserving referral tags.
+
+- 2026-11-16: Added portfolio referral campaign tags to the five Academy links on the bio-links page, distinguishing each course and the free-start button.
+
 - 2026-10-16: Changed WhatsApp links to same-tab navigation and added copyable channel/contact fallbacks for restricted in-app browsers.
 
 - 2026-10-16: Refreshed social link colors, added the WhatsApp brand icon and replaced the community group with the AI Connect Community channel; added a standalone theme toggle.
