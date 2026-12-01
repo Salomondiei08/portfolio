@@ -1,9 +1,11 @@
+import { scholarProfile, siteUrl, sqePaper } from "./research";
+
 /**
  * Single source of truth for the portfolio content (home, research, projects).
  * Blog posts come from content/blog via src/lib/markdown.ts.
  */
 
-export const SITE_URL = "https://salomon.reinvent-labs.com";
+export const SITE_URL = siteUrl;
 
 export const profile = {
   name: "Salomon Diei",
@@ -20,7 +22,7 @@ export type SocialKey = "github" | "linkedin" | "scholar" | "orcid" | "youtube" 
 export const socials: { key: SocialKey; label: string; href: string }[] = [
   { key: "github", label: "GitHub", href: "https://github.com/salomondiei08" },
   { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/salomondiei" },
-  { key: "scholar", label: "Google Scholar", href: "https://scholar.google.com/citations?user=bIQ_LpQAAAAJ" },
+  { key: "scholar", label: "Google Scholar", href: scholarProfile },
   { key: "orcid", label: "ORCID", href: "https://orcid.org/0009-0008-5141-5624" },
   { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@Reinvent-Labs" },
   { key: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@salomondiei" },
@@ -49,20 +51,14 @@ const SQE_PAGE = "https://salomondiei08.github.io/sqe-experiment/";
 
 export const papers: Paper[] = [
   {
-    year: 2026,
+    year: Number(sqePaper.year),
     kind: "Preprint",
-    title: "When Does Query Expansion Help Agent Memory? A Multi-Seed Study of Selective Expansion and Gate Reliability",
-    authors: "Salomon Diei",
+    title: sqePaper.title,
+    authors: sqePaper.author,
     venue: "Preprint, 2026. Earlier version presented at NAFSIK 2026.",
-    summary:
-      "Expanding only low-confidence queries keeps Recall@5 while halving the LLM cost of query expansion, but a top-1-score gate chooses which queries to expand no better than chance.",
-    href: SQE_PAGE,
-    links: [
-      { label: "Paper page", href: SQE_PAGE },
-      { label: "PDF", href: "https://salomondiei08.github.io/sqe-experiment/assets/sqe-paper.pdf" },
-      { label: "Code", href: "https://github.com/Salomondiei08/sqe-experiment" },
-      { label: "Dataset", href: "https://huggingface.co/datasets/TheReinventGuy/sqe-experiment" },
-    ],
+    summary: sqePaper.summary,
+    href: sqePaper.path,
+    links: sqePaper.resources,
   },
 ];
 

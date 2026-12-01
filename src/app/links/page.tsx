@@ -3,7 +3,7 @@ import { Onest, Unbounded } from "next/font/google";
 import Image from "next/image";
 import type { ComponentType } from "react";
 import { ArrowUpRight, Globe, Mail } from "lucide-react";
-import { FacebookIcon, InstagramIcon, LinkedInIcon, TelegramIcon, TikTokIcon, YouTubeIcon } from "./BrandIcons";
+import { FacebookIcon, LinkedInIcon, TelegramIcon, TikTokIcon, YouTubeIcon } from "./BrandIcons";
 import styles from "./links.module.css";
 import { WhatsAppHelp } from "./WhatsAppHelp";
 import { LinksAnalytics } from "./LinksAnalytics";
@@ -51,7 +51,6 @@ type SocialLink = { name: string; href: string; icon: ComponentType<{ className?
 
 const socialLinks: SocialLink[] = [
   { name: "TikTok", href: "https://www.tiktok.com/@salomondiei", icon: TikTokIcon },
-  { name: "Instagram", href: "https://www.instagram.com/salomon.codes/", icon: InstagramIcon },
   { name: "YouTube", href: "https://www.youtube.com/@Reinvent-Labs", icon: YouTubeIcon },
   { name: "LinkedIn", href: "https://linkedin.com/in/salomondiei", icon: LinkedInIcon },
   { name: "Facebook", href: "https://www.facebook.com/salomon.diei/", icon: FacebookIcon },

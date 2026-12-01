@@ -17,21 +17,17 @@ export const metadata: Metadata = {
   authors: [{ name: "Salomon Diei", url: "https://github.com/salomondiei08" }],
   creator: "Salomon Diei",
   publisher: "Salomon Diei",
-  alternates: {
-    canonical: "https://salomon.reinvent-labs.com",
-  },
   openGraph: {
     title: "Salomon Diei | AI agents and continual learning",
     description: "I research AI agents and continual learning at the DICE Lab, KOREATECH.",
     type: "website",
     locale: "en_US",
-    url: "https://salomon.reinvent-labs.com",
     siteName: "Salomon Diei Portfolio",
     images: [
       {
         url: "https://salomon.reinvent-labs.com/images/salomon.JPG",
-        width: 1200,
-        height: 630,
+        width: 1706,
+        height: 2560,
         alt: "Salomon Diei",
       },
     ],
@@ -83,73 +79,6 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var t=localStorage.getItem('theme')||'dark';document.documentElement.classList.add(t,'no-transitions');requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove('no-transitions')})});}catch(e){}`,
-          }}
-        />
-
-        {/* Structured Data — Person entity with @id for cross-page linkage */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              "@id": "https://salomon.reinvent-labs.com/#person",
-              name: "Salomon Diei",
-              alternateName: "Salomon DIEI",
-              url: "https://salomon.reinvent-labs.com",
-              image: "https://salomon.reinvent-labs.com/images/salomon.JPG",
-              email: "salomondiei08@gmail.com",
-              sameAs: [
-                "https://github.com/salomondiei08",
-                "https://linkedin.com/in/salomondiei",
-                "https://scholar.google.com/citations?user=bIQ_LpQAAAAJ",
-                "https://orcid.org/0009-0008-5141-5624",
-                "https://www.tiktok.com/@salomondiei",
-                "https://www.youtube.com/@Reinvent-Labs",
-              ],
-              jobTitle: "AI researcher",
-              worksFor: {
-                "@type": "EducationalOrganization",
-                name: "Korea University of Technology and Education",
-                alternateName: "KOREATECH",
-              },
-              alumniOf: [
-                {
-                  "@type": "EducationalOrganization",
-                  name: "Korea University of Technology and Education",
-                  alternateName: "KOREATECH",
-                },
-                {
-                  "@type": "EducationalOrganization",
-                  name: "Institut Ivoirien de Technologie",
-                },
-              ],
-              knowsAbout: [
-                "AI agents",
-                "Continual learning",
-                "Agent memory",
-                "Artificial Intelligence",
-                "Machine Learning",
-                "Flutter Development",
-                "Python Programming",
-                "Mobile Development",
-                "Cloud Computing",
-                "FastAPI",
-                "Computer Vision",
-                "Natural Language Processing",
-              ],
-              award: [
-                "Gorange 5G Hackathon 1st Place",
-                "GDG DevFest Hackathon Top 10",
-                "Korean Government Scholarship (GKS) Recipient",
-                "Google Cloud Certified Associate Cloud Engineer",
-              ],
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Cheonan-si",
-                addressCountry: "South Korea",
-              },
-            }),
           }}
         />
 

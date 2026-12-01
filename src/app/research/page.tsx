@@ -1,12 +1,25 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { papers, profile, research, socials, talks, SITE_URL, type Paper } from "@/lib/site-data";
 import { SocialIcon } from "@/components/site/SocialIcon";
 import { LearningLoop } from "@/components/site/LearningLoop";
 
+const title = "AI Agents and Continual Learning Research | Salomon Diei";
+const description = "Salomon Diei’s research at KOREATECH’s DICE Lab on AI agents and continual learning, with publications on agent memory, query expansion and retrieval.";
+
 export const metadata: Metadata = {
-  title: "Research | Salomon Diei",
-  description: "Salomon Diei researches AI agents and continual learning at the DICE Lab, KOREATECH: how agents get better at their tasks the more they work.",
+  title,
+  description,
   alternates: { canonical: `${SITE_URL}/research` },
+  openGraph: {
+    type: "website",
+    siteName: "Salomon Diei",
+    title,
+    description,
+    url: `${SITE_URL}/research`,
+    images: ["/images/projects/sqe.png"],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/projects/sqe.png"] },
 };
 
 function PubList({ items }: { items: Paper[] }) {
@@ -15,12 +28,18 @@ function PubList({ items }: { items: Paper[] }) {
       <time>{p.year}</time>
       <div>
         <span className="kind">{p.kind}</span>
-        <h3><a href={p.href} target="_blank" rel="noopener noreferrer">{p.title}</a></h3>
+        <h3>
+          {p.href.startsWith("/") ? (
+            <Link href={p.href}>{p.title}</Link>
+          ) : (
+            <a href={p.href} target="_blank" rel="noopener noreferrer">{p.title}</a>
+          )}
+        </h3>
         <p className="venue">{p.authors}. {p.venue}</p>
         {p.summary && <p className="summary">{p.summary}</p>}
         {p.links.length > 0 && (
           <div className="links">
-            {p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
+            {p.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
           </div>
         )}
       </div>

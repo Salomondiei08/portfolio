@@ -5,7 +5,7 @@ type Command = (...args: unknown[]) => void;
 type AnalyticsWindow = Window & { gtag?: Command; dataLayer?: unknown[] };
 const sources = ["tiktok", "instagram", "facebook", "youtube", "linkedin", "x", "twitter", "whatsapp", "telegram", "google", "bing", "newsletter", "email", "portfolio"];
 const mediums = ["social", "referral", "organic", "email", "cpc", "paid_social", "qr"];
-const destinations: Record<string, string> = { TikTok: "tiktok", Instagram: "instagram", YouTube: "youtube", LinkedIn: "linkedin", Facebook: "facebook", "Site web": "website", Email: "email" };
+const destinations: Record<string, string> = { TikTok: "tiktok", YouTube: "youtube", LinkedIn: "linkedin", Facebook: "facebook", "Site web": "website", Email: "email" };
 let installed = false, started = false, stopped = false, measurementId = "";
 let loader: HTMLScriptElement | undefined;
 

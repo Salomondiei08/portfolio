@@ -1,3 +1,8 @@
+## 2026-12-01 — Research discovery
+
+- Restored the SQE publication page and current PDF, made Google Scholar prominent, and restored crawler access to page assets.
+- Removed the Instagram link from the bio page and updated research metadata and the sitemap.
+
 ## 2026-12-01 — Portfolio analytics and newsletter
 
 - Added Vercel Web Analytics to production pages and retained consented referral tracking on `/links`.

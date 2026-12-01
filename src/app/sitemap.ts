@@ -1,18 +1,20 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/markdown";
+import { siteUrl, sqePaper } from "@/lib/research";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://salomon.reinvent-labs.com";
+  const baseUrl = siteUrl;
 
   // Static pages with real last-modified dates (update these when pages change)
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}`,              lastModified: new Date("2026-11-30") },
+    { url: `${baseUrl}`,              lastModified: new Date("2026-12-01") },
     { url: `${baseUrl}/blog`,         lastModified: new Date("2026-11-30") },
     { url: `${baseUrl}/projects`,     lastModified: new Date("2026-11-30") },
-    { url: `${baseUrl}/research`,     lastModified: new Date("2026-11-30") },
+    { url: `${baseUrl}/research`,     lastModified: new Date("2026-12-01") },
+    { url: baseUrl + sqePaper.path,  lastModified: new Date("2026-12-01") },
     { url: `${baseUrl}/gallery/apps`, lastModified: new Date("2026-01-01") },
     { url: `${baseUrl}/reading`,      lastModified: new Date("2026-01-01") },
-    { url: `${baseUrl}/links`,        lastModified: new Date("2026-10-02") },
+    { url: `${baseUrl}/links`,        lastModified: new Date("2026-12-01") },
   ];
 
   // Blog posts using their actual publish dates.

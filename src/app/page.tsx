@@ -6,6 +6,34 @@ import { experience, papers, photography, press, profile, projects, research, so
 import { SocialIcon } from "@/components/site/SocialIcon";
 import { LearningNetwork } from "@/components/site/LearningNetwork";
 import { ProjectMark } from "@/components/site/ProjectMark";
+import { scholarProfile, siteUrl } from "@/lib/research";
+
+export const metadata = { alternates: { canonical: siteUrl } };
+
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${siteUrl}/#profile`,
+  url: siteUrl,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${siteUrl}/#person`,
+    name: profile.name,
+    url: siteUrl,
+    description: profile.line,
+    image: `${siteUrl}${profile.portrait}`,
+    jobTitle: "AI researcher",
+    affiliation: {
+      "@type": "EducationalOrganization",
+      name: "Korea University of Technology and Education",
+      alternateName: "KOREATECH",
+    },
+    sameAs: socials
+      .filter(({ key }) => ["scholar", "orcid", "github", "linkedin"].includes(key))
+      .map(({ href }) => href),
+    knowsAbout: research.interests,
+  },
+};
 
 /** Home: who I am, the research question, then papers, projects, experience, writing, press. */
 export default function Home() {
@@ -13,6 +41,7 @@ export default function Home() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }} />
       <header className="top">
         <Image className="portrait" src={profile.portrait} alt={profile.name} width={184} height={184} priority />
         <div>
@@ -20,7 +49,10 @@ export default function Home() {
           <p className="line">{profile.line}</p>
         </div>
         <div className="actions">
-          {socials.map((s) => (
+          <a className="pill-btn min-h-11" href={scholarProfile} target="_blank" rel="noopener noreferrer">
+            <SocialIcon name="scholar" />Google Scholar
+          </a>
+          {socials.filter(({ key }) => key !== "scholar").map((s) => (
             <a key={s.key} className="sbtn" href={s.href} aria-label={s.label} title={s.label} {...(s.key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
               <SocialIcon name={s.key} />
             </a>
@@ -48,16 +80,16 @@ export default function Home() {
       </section>
 
       <section className="section" id="papers">
-        <div className="section-head"><span>Papers</span><Link href="/research">All research</Link></div>
+        <div className="section-head"><h2>Research papers</h2><Link href="/research">All research</Link></div>
         {papers.map((p) => (
           <article className="pub rv" key={p.title}>
             <time>{p.year}</time>
             <div>
-              <h3><a href={p.href} target="_blank" rel="noopener noreferrer">{p.title}</a></h3>
+              <h3><Link href={p.href}>{p.title}</Link></h3>
               <p className="venue">{p.authors}. {p.venue}</p>
               <div className="links">
                 {p.links.filter((l) => l.href !== p.href).map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+                  <a key={l.href} href={l.href}>{l.label}</a>
                 ))}
               </div>
             </div>

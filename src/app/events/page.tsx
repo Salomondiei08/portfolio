@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Events | Salomon Diei",
+  alternates: { canonical: "https://salomon.reinvent-labs.com/events" },
   description: "Events and conferences I'm attending — ICML 2026 Seoul and more.",
 };
 

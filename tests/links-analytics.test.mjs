@@ -33,7 +33,7 @@ test('privacy signals, blocked saved acceptance and unsafe routes prevent collec
 test('a failed storage write cannot grant consent',async()=>{
  const e=env({blocked:true}),m=await load();m.installLinksAnalytics('G-TEST123456');assert.equal(m.setLinksConsent('accepted'),false);assert.equal(e.scripts.length,0);
 });
-test('only seven fixed destinations are sent, never hrefs or profile identifiers',async()=>{
+test('only six fixed destinations are sent, never hrefs or profile identifiers',async()=>{
  const e=env({consent:'accepted'}),m=await load();m.installLinksAnalytics('G-TEST123456');
  for(const name of ['TikTok','Instagram','YouTube','LinkedIn','Facebook','Site web','Email','Unknown']){
   const anchor={dataset:{platform:name},href:'https://example.com/private?email=private',target:'_blank',hasAttribute:()=>false};
@@ -41,7 +41,7 @@ test('only seven fixed destinations are sent, never hrefs or profile identifiers
   const click=new Event('click',{cancelable:true});Object.defineProperties(click,{target:{value:target},button:{value:0}});e.doc.dispatchEvent(click);
  }
  const clicks=e.commands().filter(c=>c[0]==='event'&&c[1]==='bio_link_click');
- assert.deepEqual(clicks.map(c=>c[2].link_destination),['tiktok','instagram','youtube','linkedin','facebook','website','email']);assert.ok(!JSON.stringify(e.commands()).match(/private|email=/));
+ assert.deepEqual(clicks.map(c=>c[2].link_destination),['tiktok','youtube','linkedin','facebook','website','email']);assert.ok(!JSON.stringify(e.commands()).match(/private|email=/));
 });
 test('withdrawal disables the SDK before any further clicks and cannot restart this document',async()=>{
  const e=env({consent:'accepted'}),m=await load();m.installLinksAnalytics('G-TEST123456');m.setLinksConsent('rejected');
