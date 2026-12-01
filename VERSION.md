@@ -1,7 +1,7 @@
 ## 2026-12-01 — Portfolio analytics and newsletter
 
 - Added Vercel Web Analytics to production pages and retained consented referral tracking on `/links`.
-- Connected the article newsletter form to Buttondown and clarified that new readers confirm by email.
+- Updated the article newsletter form and route for Buttondown double opt-in. Production signups require the Buttondown API key.
 
 ## Version History
 

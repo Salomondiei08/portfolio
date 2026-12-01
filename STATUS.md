@@ -23,10 +23,18 @@ New site design is live in production (2026-12-01). Next: fixes from the model c
 1. Council fixes: invisible "Open App" buttons on `/gallery/apps`, custom 404, per-page OG image and URL, prune sitemap and llms.txt, loop red sparks and freeze, section headings as h2, 44 px tap targets, JSON-LD fixes.
 2. Owner decisions: KOREATECH and Sikili dates, "Now" line (open to what), keep or drop `/reading`, `/events`, `/gallery/apps`, hide the Transformers post, Instagram on `/links`.
 3. Resume PDF is out of date (no publications, TourCI, 400+ stars, typos).
-4. Verify Buttondown production credentials and a real double-opt-in signup.
+4. Add the Buttondown production API key and verify a real double-opt-in signup.
 
 ## Blockers
-None.
+Buttondown signups require the production `BUTTONDOWN_API_KEY`. No key was received through the private prompt.
 
 ## Last Verified
 2026-12-01: tsc, lint, `npm test` (14 pass), build green. Production: all main routes 200, `/about` 308 to `/`, `s.reinvent-labs.com` redirects to `/links`, no console errors or horizontal overflow at 1280 px and 390 px.
+
+2026-12-01: Vercel deployment `dpl_FwnoxJ1KTr5ZYJJC1xHDLFNxNPEu` runs
+`b4a0be7`. Verified accepted analytics page views on `/`, `/research`,
+`/projects`, an article, and `/links`, plus client-side navigation. The
+analytics payload omitted the test query string and fragment. Newsletter
+input validation returned HTTP 400 in production and a valid-shaped request
+returned HTTP 503 because the production key is missing. Local mocked API and
+mobile form checks passed. Previous deployment: `dpl_FdjC1jFupsS3vyVjyJ3n4f3LSy4A`.
