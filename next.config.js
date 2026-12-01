@@ -1,7 +1,6 @@
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   images: {
-    domains: ["tour.ci", "www.tour.ci", "res.cloudinary.com", "raw.githubusercontent.com"],
     remotePatterns: [
       {
         protocol: "https",
@@ -20,6 +19,10 @@ const nextConfig = {
         hostname: "raw.githubusercontent.com",
       },
     ],
+  },
+  // The About page was folded into the home page.
+  async redirects() {
+    return [{ source: "/about", destination: "/", permanent: true }];
   },
   async headers() {
     return [
