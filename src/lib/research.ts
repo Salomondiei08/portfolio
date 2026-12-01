@@ -1,11 +1,16 @@
 export const siteUrl = "https://salomon.reinvent-labs.com";
 export const scholarProfile = "https://scholar.google.com/citations?user=bIQ_LpQAAAAJ&hl=en";
 
+const sqeArxivId = "2611.40323";
+const sqeArxivUrl = `https://arxiv.org/abs/${sqeArxivId}`;
+
 export const sqePaper = {
   title: "When Does Query Expansion Help Agent Memory? A Multi-Seed Study of Selective Expansion and Gate Reliability",
   author: "Salomon Diei",
   affiliation: "School of Computer Science and Engineering, KOREATECH",
   year: "2026",
+  arxivId: sqeArxivId,
+  arxivUrl: sqeArxivUrl,
   path: "/research/sqe",
   pdfPath: "/research/sqe.pdf",
   summary:
@@ -15,6 +20,7 @@ export const sqePaper = {
     "In an oracle analysis, expansion helps only 5.3% of queries and hurts 4.2%, so a perfect gate for this policy gains at most 5.3 points. We release the memory stores, per-method summaries, and analysis scripts.",
   ],
   resources: [
+    { label: "arXiv", href: sqeArxivUrl },
     { label: "Read the PDF", href: "/research/sqe.pdf" },
     { label: "Project website", href: "https://salomondiei08.github.io/sqe-experiment/" },
     { label: "Code and results", href: "https://github.com/Salomondiei08/sqe-experiment" },

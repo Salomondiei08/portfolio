@@ -21,12 +21,14 @@ New site design is live in production (2026-12-01). Next: fixes from the model c
 
 12. Restored the SQE page and matching PDF, linked them from the homepage and Research, made Google Scholar visible in the homepage header, and removed Instagram from the bio page. Added academic citation tags and restored crawler access to page resources.
 
+13. Added the verified arXiv record for SQE, `2611.40323`, to the homepage, Research, and the publication page and citation.
+
 ## Next Steps
 1. Council fixes: invisible "Open App" buttons on `/gallery/apps`, custom 404, per-page OG image and URL, prune sitemap and llms.txt, loop red sparks and freeze, section headings as h2, 44 px tap targets, JSON-LD fixes.
 2. Owner decisions: KOREATECH and Sikili dates, "Now" line (open to what), keep or drop `/reading`, `/events`, `/gallery/apps`, hide the Transformers post.
 3. Resume PDF is out of date (no publications, TourCI, 400+ stars, typos).
 4. Add the Buttondown production API key and verify a real double-opt-in signup.
-5. Add the permanent arXiv link when a public record is verified. Use Search Console to check indexing once property access is available.
+5. Use Search Console to check indexing once property access is available.
 
 ## Blockers
 Buttondown signups require the production `BUTTONDOWN_API_KEY`. No key was received through the private prompt.

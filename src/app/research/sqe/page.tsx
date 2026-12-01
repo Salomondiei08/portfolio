@@ -40,6 +40,8 @@ const paperSchema = {
   "@id": `${url}#paper`,
   url,
   mainEntityOfPage: url,
+  sameAs: sqePaper.arxivUrl,
+  identifier: `arXiv:${sqePaper.arxivId}`,
   headline: sqePaper.title,
   description,
   abstract: sqePaper.abstract.join("\n\n"),
@@ -71,7 +73,7 @@ export default function SqePaperPage() {
             {sqePaper.author}
           </Link>
           <p>{sqePaper.affiliation}</p>
-          <p>2026 preprint. An earlier version was presented at NAFSIK 2026.</p>
+          <p>arXiv preprint, 2026. An earlier version was presented at NAFSIK 2026.</p>
         </div>
         <div className="pill-btns" aria-label="Paper resources">
           {sqePaper.resources.map(({ label, href }) => (
@@ -90,7 +92,8 @@ export default function SqePaperPage() {
       <section className="space-y-3 border-t border-border pt-6" aria-labelledby="cite">
         <h2 id="cite" className="text-xl font-semibold">Citation</h2>
         <p className="leading-relaxed text-muted-foreground">
-          Diei, S. (2026). <cite>{sqePaper.title}</cite>. Preprint.
+          Diei, S. ({sqePaper.year}). <cite>{sqePaper.title}</cite>.{" "}
+          <a href={sqePaper.arxivUrl} className="underline underline-offset-4">arXiv:{sqePaper.arxivId}</a>.
         </p>
       </section>
     </article>

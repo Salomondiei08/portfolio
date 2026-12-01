@@ -55,7 +55,7 @@ export const papers: Paper[] = [
     kind: "Preprint",
     title: sqePaper.title,
     authors: sqePaper.author,
-    venue: "Preprint, 2026. Earlier version presented at NAFSIK 2026.",
+    venue: `arXiv:${sqePaper.arxivId}. Earlier version presented at NAFSIK 2026.`,
     summary: sqePaper.summary,
     href: sqePaper.path,
     links: sqePaper.resources,

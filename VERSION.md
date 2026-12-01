@@ -1,5 +1,6 @@
 ## 2026-12-01 — Research discovery
 
+- Linked the official SQE arXiv record and updated the citation to arXiv:2611.40323.
 - Restored the SQE publication page and current PDF, made Google Scholar prominent, and restored crawler access to page assets.
 - Removed the Instagram link from the bio page and updated research metadata and the sitemap.
 
