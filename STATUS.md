@@ -64,3 +64,9 @@ citation and structured data. Vercel build, local typecheck, lint, and all
 request covered the CV only. Verified the homepage and original résumé
 return HTTP 200 and the new CV URL returns HTTP 404 on the public domain.
 The updated CV was delivered separately from the website.
+
+2026-12-06: Vercel deployment `dpl_5Z2ng7U4kiAvmXNVubXmC2gmKnqP` serves
+`ae50a12`. The live Experience row loads the university’s official shield
+at 320 px and 1440 px in both themes. The served PNG matches the source
+asset byte for byte. Build, lint, typecheck, and all 14 tests passed.
+Previous deployment: `dpl_9BwDeYvLnEkCthqzfyh3UE63w1we`.
