@@ -57,3 +57,10 @@ and recrawl are pending. Previous deployment: `dpl_FwnoxJ1KTr5ZYJJC1xHDLFNxNPEu`
 the SQE paper page. The paper page includes the arXiv identifier in its
 citation and structured data. Vercel build, local typecheck, lint, and all
 14 tests passed. Previous deployment: `dpl_2GSQfBVzjz3FExb7nYWgV3XWrnZk`.
+
+2026-12-06: Vercel deployment `dpl_7kRrgCoxZudH27tCwSAvDCwxJiK6` serves
+`1115142` on the public domain. Verified Home, Research, and Projects at
+320, 390, and 1440 px in both themes. The public CV matches the reviewed
+one-page PDF, the previous CV URL redirects, and the SQE arXiv and Google
+Scholar links are visible. Build, typecheck, lint, and all 14 tests passed.
+Previous deployment: `dpl_9BwDeYvLnEkCthqzfyh3UE63w1we`.
