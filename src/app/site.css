@@ -43,7 +43,7 @@
 .top h1 { font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
 .top .line { font-size: 17px; line-height: 1.5; margin-top: 6px; color: var(--muted-ink); }
 .top .actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.sbtn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: var(--soft); color: var(--ink); transition: background-color 0.2s ease, transform 0.25s var(--ease-out); }
+.sbtn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 11px; background: var(--soft); color: var(--ink); transition: background-color 0.2s ease, transform 0.25s var(--ease-out); }
 .sbtn:hover { background: var(--rule); transform: translateY(-2px); }
 .sbtn svg { width: 17px; height: 17px; }
 .cv { height: 40px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 11px; background: var(--ink); color: var(--page) !important; text-decoration: none; font-weight: 500; font-size: 14.5px; margin-left: 4px; transition: transform 0.25s var(--ease-out); }
@@ -86,7 +86,7 @@
 .pub .venue { color: var(--muted-ink); font-size: 14.5px; margin-top: 4px; }
 .pub .summary { margin-top: 10px; font-size: 16.5px; max-width: 62ch; }
 .pub .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.pub .links a { height: 32px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 9px; background: var(--soft); font-size: 13.5px; font-weight: 500; text-decoration: none; transition: background-color 0.2s ease; }
+.pub .links a { min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 9px; background: var(--soft); font-size: 13.5px; font-weight: 500; text-decoration: none; transition: background-color 0.2s ease; }
 .pub .links a:hover { background: var(--rule); }
 
 .plist { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
@@ -127,7 +127,7 @@ a:hover .mark { transform: scale(1.06); }
 .page-head h1 { font-size: 44px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; }
 .page-head p { color: var(--muted-ink); font-size: 18px; line-height: 1.55; margin-top: 14px; max-width: 56ch; }
 .pill-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.pill-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 15px; border-radius: 12px; background: var(--soft); font-size: 14.5px; font-weight: 500; text-decoration: none; transition: background-color 0.2s ease, transform 0.25s var(--ease-out); }
+.pill-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 15px; border-radius: 12px; background: var(--soft); font-size: 14.5px; font-weight: 500; text-decoration: none; transition: background-color 0.2s ease, transform 0.25s var(--ease-out); }
 .pill-btn:hover { background: var(--rule); transform: translateY(-1px); }
 .pill-btn svg { width: 16px; height: 16px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }

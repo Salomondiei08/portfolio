@@ -1,7 +1,7 @@
 # Status
 
 ## Current Focus
-New site design is live in production (2026-12-01). Next: fixes from the model council review, ranked for AI research labs.
+Research laboratory applications. Lead with the SQE paper, reproducibility materials, Google Scholar, and academic CV.
 
 ## Branch
 `feat/research-redesign-20261130` (worktree `portfolio-redesign-20261130`), pushed. Production is deployed with the Vercel CLI (`vercel deploy` then `vercel promote`), not from `main`. A PR into `main` records the release.
@@ -23,12 +23,13 @@ New site design is live in production (2026-12-01). Next: fixes from the model c
 
 13. Added the verified arXiv record for SQE, `2611.40323`, to the homepage, Research, and the publication page and citation.
 
+14. Reordered the homepage and research page to surface publications, reproducibility links, and the academic CV. Aligned KOREATECH and Sikili dates to the supplied CV and verified the advisor’s preferred spelling with DICE Lab.
+
 ## Next Steps
 1. Council fixes: invisible "Open App" buttons on `/gallery/apps`, custom 404, per-page OG image and URL, prune sitemap and llms.txt, loop red sparks and freeze, section headings as h2, 44 px tap targets, JSON-LD fixes.
-2. Owner decisions: KOREATECH and Sikili dates, "Now" line (open to what), keep or drop `/reading`, `/events`, `/gallery/apps`, hide the Transformers post.
-3. Resume PDF is out of date (no publications, TourCI, 400+ stars, typos).
-4. Add the Buttondown production API key and verify a real double-opt-in signup.
-5. Use Search Console to check indexing once property access is available.
+2. Owner decisions: "Now" line (open to what), keep or drop `/reading`, `/events`, `/gallery/apps`, hide the Transformers post.
+3. Add the Buttondown production API key and verify a real double-opt-in signup.
+4. Use Search Console to check indexing once property access is available.
 
 ## Blockers
 Buttondown signups require the production `BUTTONDOWN_API_KEY`. No key was received through the private prompt.

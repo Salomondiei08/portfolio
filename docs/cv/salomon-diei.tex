@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=17mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=link,
+  pdftitle={Salomon Diei | Academic CV},pdfauthor={Salomon Diei}]{hyperref}
+
+\definecolor{link}{HTML}{17466E}
+\definecolor{muted}{HTML}{424C59}
+\definecolor{rule}{HTML}{BEC8D2}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\raggedright
+\titleformat{\section}{\large\bfseries\color{link}}{}{0pt}{}[\color{rule}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\newcommand{\entry}[2]{\textbf{#1}\hfill{\small\color{muted}#2}\par}
+
+\begin{document}
+{\Huge\bfseries Salomon Diei}\par
+{\large AI agents and continual learning}\par
+M.S. student and assistant researcher, DICE Lab, KOREATECH \textbar{} Cheonan, South Korea\par
+\href{mailto:salomon@koreatech.ac.kr}{salomon@koreatech.ac.kr}
+\enspace\textbar\enspace \href{https://salomon.reinvent-labs.com/}{Website}
+\enspace\textbar\enspace \href{https://scholar.google.com/citations?user=bIQ_LpQAAAAJ}{Google Scholar}
+\enspace\textbar\enspace \href{https://orcid.org/0009-0008-5141-5624}{ORCID}
+\enspace\textbar\enspace \href{https://github.com/Salomondiei08}{GitHub}
+
+\section{Research and education}
+\entry{Korea University of Technology and Education (KOREATECH)}{Sep 2025 to present}
+M.S. student and assistant researcher at DICE Lab with Prof. Heung-Seon Oh. I study how agents retrieve useful experience and how they can consolidate it for later tasks. My current work evaluates retrieval methods and selective use of LLM calls for software-agent memory.\par
+\entry{Institut Ivoirien de Technologie}{Sep 2020 to Aug 2023}
+B.Sc. in Software Engineering, Grand-Bassam, C\^ote d'Ivoire.
+
+\section{Publication and presentation}
+\textbf{When Does Query Expansion Help Agent Memory? A Multi-Seed Study of Selective Expansion and Gate Reliability.} Salomon Diei, 2026. \href{https://arxiv.org/abs/2611.40323}{arXiv:2611.40323}. Earlier version presented at NAFSIK 2026.\par
+Evaluated selective query expansion on 4,000 questions across eight memory stores. SQE reached 69.4\% Recall@5. In a token-measured rerun, it used 55\% fewer LLM tokens than always-on expansion. The confidence gate showed no reliable advantage over random selection at a similar budget.\par
+\href{https://salomon.reinvent-labs.com/research/sqe}{Paper page}
+\enspace\textbar\enspace \href{https://github.com/Salomondiei08/sqe-experiment}{Code and results}
+\enspace\textbar\enspace \href{https://huggingface.co/datasets/TheReinventGuy/sqe-experiment}{Dataset}
+
+\section{Selected engineering projects}
+\textbf{\href{https://www.usekernel.dev/}{Kernel}}. Built shared, persistent memory that lets coding agents query project context across sessions. TypeScript, Node.js and REST.\par
+\textbf{\href{https://github.com/Salomondiei08/oh-my-hermes}{Oh My Hermes}}. Built an open-source workflow layer for Hermes Agent, with reusable skills and role-based workflows for software delivery.\par
+\textbf{\href{https://learnwithaya.com/}{Learn with Aya}}. Built an English-learning assistant for French-speaking learners with spoken practice and a structured curriculum.
+
+\section{Industry experience}
+\entry{Sikili | CTO and Supply Manager (contract)}{Nov 2024 to present}
+Built and deployed internal tools and workflow automation for an early-stage fintech.\par
+\entry{Futurafric IA | Full-stack Engineer, then Technical Lead (Mobile)}{Aug 2023 to May 2024}
+Led mobile delivery from design through iOS and Android release while contributing to backend and API development.\par
+\entry{Ebenyx Technologies | Software Engineer Intern}{Jul to Aug 2022}
+Contributed to an electronic signature application for institutional workflows.
+
+\section{Technical skills and honors}
+\textbf{Tools.} Python, PyTorch, TypeScript, FastAPI, Docker, Git and PostgreSQL.\par
+\textbf{Recognition.} Global Korea Scholarship (2024). Google Cloud Certified Associate Cloud Engineer. Runner-up, Best Overall Application, Supabase Flutter Hackathon (2023).
+\end{document}

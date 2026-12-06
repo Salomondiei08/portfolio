@@ -5,7 +5,7 @@ import { ProjectMark } from "@/components/site/ProjectMark";
 
 export const metadata: Metadata = {
   title: "Projects | Salomon Diei",
-  description: "Projects by Salomon Diei: Oh My Hermes, Learn with Aya, Kernel, OneGallery and Photo Triage.",
+  description: "Selected engineering by Salomon Diei, including shared agent memory with Kernel and open-source agent workflows with Oh My Hermes.",
   alternates: { canonical: `${SITE_URL}/projects` },
 };
 
@@ -15,7 +15,7 @@ export default function ProjectsPage() {
     <>
       <header className="page-head">
         <h1 className="reveal"><span className="ln"><span>Projects</span></span></h1>
-        <p>Things I build and run, mostly around AI agents, learning and photography.</p>
+        <p>I build tools for agent memory and software workflows, along with products for language learners and photographers.</p>
       </header>
       <div>
         {projects.map((p, i) => (

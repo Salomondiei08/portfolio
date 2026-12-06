@@ -20,9 +20,11 @@ const nextConfig = {
       },
     ],
   },
-  // The About page was folded into the home page.
   async redirects() {
-    return [{ source: "/about", destination: "/", permanent: true }];
+    return [
+      { source: "/about", destination: "/", permanent: true },
+      { source: "/Salomon_Academic_Resume.pdf", destination: "/Salomon_Diei_Academic_CV.pdf", permanent: true },
+    ];
   },
   async headers() {
     return [

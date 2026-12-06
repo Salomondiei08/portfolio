@@ -57,3 +57,7 @@ Keep it in `.env.local`, which is never committed.
 ## Deployment
 
 Deployed on Vercel from the `main` branch. `next.config.js` holds the security headers and the `/about` redirect.
+
+## Academic CV
+
+Edit `docs/cv/salomon-diei.tex` and build it with `latexmk -pdf -outdir=/tmp/portfolio-cv docs/cv/salomon-diei.tex`. Replace `public/Salomon_Diei_Academic_CV.pdf` with the rendered PDF after reviewing it. The previous resume URL redirects to the CV.

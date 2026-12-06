@@ -9,11 +9,11 @@ export const SITE_URL = siteUrl;
 
 export const profile = {
   name: "Salomon Diei",
-  line: "I research AI agents and continual learning at the DICE Lab, KOREATECH.",
+  line: "M.S. student and assistant researcher at DICE Lab, KOREATECH. I study AI agents and continual learning.",
   portrait: "/images/salomon-head.jpg",
   city: "Cheonan, South Korea",
   emails: ["salomondiei08@gmail.com", "salomon@koreatech.ac.kr"],
-  resume: "/Salomon_Academic_Resume.pdf",
+  cv: "/Salomon_Diei_Academic_CV.pdf",
 };
 
 export type SocialKey = "github" | "linkedin" | "scholar" | "orcid" | "youtube" | "tiktok" | "email";
@@ -32,8 +32,8 @@ export const socials: { key: SocialKey; label: string; href: string }[] = [
 export const research = {
   title: "Continual learning for AI agents",
   question: "How do we make agents better at their tasks, the more they work?",
-  advisor: "Prof. Oh Heung Son",
-  interests: ["AI agents", "Continual learning", "Agent memory", "Retrieval", "Large language models"],
+  advisor: "Prof. Heung-Seon Oh",
+  interests: ["Agent memory", "Information retrieval", "Continual learning", "LLM evaluation"],
 };
 
 export interface Paper {
@@ -88,13 +88,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: "Kernel",
+    href: "https://www.usekernel.dev",
+    logo: "/images/logos/kernel.svg",
+    shot: "/images/projects/kernel.jpg",
+    line: "Shared memory for coding agents.",
+    description: "A shared memory layer that lets coding agents store and query project context across sessions.",
+    tags: ["Open source", "Agent memory"],
+    cta: "usekernel.dev",
+  },
+  {
     name: "Oh My Hermes",
     href: "https://github.com/Salomondiei08/oh-my-hermes",
     mono: ">_",
     shot: "/images/projects/oh-my-hermes.jpg",
-    line: "Workflow layer for Hermes Agent. 850+ stars.",
-    description: "An opinionated workflow layer for building, shipping and running apps with Hermes Agent: skills, agents and workflows in one harness.",
-    tags: ["Open source", "AI agents", "850+ stars"],
+    line: "Open-source workflow layer for Hermes Agent. 850+ GitHub stars.",
+    description: "An open-source workflow layer for Hermes Agent with reusable skills and role-based workflows for building and releasing software.",
+    tags: ["Open source", "AI agents", "Developer tools"],
     cta: "View on GitHub",
   },
   {
@@ -106,16 +116,6 @@ export const projects: Project[] = [
     description: "An English tutor for French speakers that lives in WhatsApp and Telegram, with voice practice, spaced repetition and a plan for each learner.",
     tags: ["Product", "EdTech", "WhatsApp"],
     cta: "learnwithaya.com",
-  },
-  {
-    name: "Kernel",
-    href: "https://www.usekernel.dev",
-    logo: "/images/logos/kernel.svg",
-    shot: "/images/projects/kernel.jpg",
-    line: "Shared memory for coding agents.",
-    description: "Shared, persistent memory for coding agents like Claude Code and Codex, so they remember the project across sessions.",
-    tags: ["Open source", "Agent memory"],
-    cta: "usekernel.dev",
   },
   {
     name: "OneGallery",
@@ -150,16 +150,16 @@ export interface Role {
 }
 
 export const experience: Role[] = [
-  { org: "Reinvent Labs", href: "https://www.reinvent-labs.com", logo: "/images/logos/reinvent.png", role: "Founder, AI agents, products and an academy", period: "Now" },
   {
     org: "DICE Lab, KOREATECH",
     href: "https://www.koreatech.ac.kr",
     logo: "/images/logos/koreatech.png",
-    role: "Assistant researcher, M.S. in Artificial Intelligence",
-    period: "2024 to now",
+    role: "M.S. student and assistant researcher",
+    period: "Sep 2025 to present",
     note: "Global Korea Scholarship, the Korean government's fully funded award for international graduate students.",
   },
-  { org: "Sikili", href: "https://sikili.io", logo: "/images/logos/sikili.png", role: "CTO and supply manager", period: "2024 to 2026" },
+  { org: "Reinvent Labs", href: "https://www.reinvent-labs.com", logo: "/images/logos/reinvent.png", role: "Founder, AI agents, products and an academy", period: "Now" },
+  { org: "Sikili", href: "https://sikili.io", logo: "/images/logos/sikili.png", role: "CTO and supply manager (contract)", period: "Nov 2024 to present" },
   { org: "BUI Corporation", href: "https://novasend.app", logo: "/images/logos/bui.png", role: "Software engineer, makers of NovaSend", period: "2024" },
   { org: "Futurafric IA", href: "https://futurafric.dev", logo: "/images/logos/futurafric.png", logoOnWhite: true, role: "Technical lead, mobile, Côte d'Ivoire", period: "2023 to 2024" },
   { org: "Casys Technologies", href: "https://www.casys-technologies.net", logo: "/images/logos/casys.png", logoOnWhite: true, role: "Software engineer, Côte d'Ivoire", period: "2021 to 2022" },
