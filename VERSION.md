@@ -1,3 +1,7 @@
+## 2026-12-06 · KOREATECH logo
+
+Updated the homepage experience row with the official KOREATECH shield.
+
 ## 2026-12-01 — Research discovery
 
 - Linked the official SQE arXiv record and updated the citation to arXiv:2611.40323.

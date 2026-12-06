@@ -154,7 +154,8 @@ export const experience: Role[] = [
   {
     org: "DICE Lab, KOREATECH",
     href: "https://www.koreatech.ac.kr",
-    logo: "/images/logos/koreatech.png",
+    logo: "/images/logos/koreatech-shield.png",
+    logoOnWhite: true,
     role: "Assistant researcher, M.S. in Artificial Intelligence",
     period: "2024 to now",
     note: "Global Korea Scholarship, the Korean government's fully funded award for international graduate students.",

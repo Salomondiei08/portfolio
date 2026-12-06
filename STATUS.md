@@ -23,6 +23,8 @@ New site design is live in production (2026-12-01). Next: fixes from the model c
 
 13. Added the verified arXiv record for SQE, `2611.40323`, to the homepage, Research, and the publication page and citation.
 
+14. Replaced the KOREATECH favicon in the homepage experience row with the university’s [official shield](https://www.koreatech.ac.kr/menu.es?mid=a10101030100).
+
 ## Next Steps
 1. Council fixes: invisible "Open App" buttons on `/gallery/apps`, custom 404, per-page OG image and URL, prune sitemap and llms.txt, loop red sparks and freeze, section headings as h2, 44 px tap targets, JSON-LD fixes.
 2. Owner decisions: KOREATECH and Sikili dates, "Now" line (open to what), keep or drop `/reading`, `/events`, `/gallery/apps`, hide the Transformers post.
