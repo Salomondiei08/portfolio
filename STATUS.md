@@ -1,7 +1,7 @@
 # Status
 
 ## Current Focus
-Research laboratory applications. Lead with the SQE paper, reproducibility materials, Google Scholar, and academic CV.
+New site design is live in production (2026-12-01). Next: fixes from the model council review, ranked for AI research labs.
 
 ## Branch
 `feat/research-redesign-20261130` (worktree `portfolio-redesign-20261130`), pushed. Production is deployed with the Vercel CLI (`vercel deploy` then `vercel promote`), not from `main`. A PR into `main` records the release.
@@ -23,13 +23,12 @@ Research laboratory applications. Lead with the SQE paper, reproducibility mater
 
 13. Added the verified arXiv record for SQE, `2611.40323`, to the homepage, Research, and the publication page and citation.
 
-14. Reordered the homepage and research page to surface publications, reproducibility links, and the academic CV. Aligned KOREATECH and Sikili dates to the supplied CV and verified the advisor’s preferred spelling with DICE Lab.
-
 ## Next Steps
 1. Council fixes: invisible "Open App" buttons on `/gallery/apps`, custom 404, per-page OG image and URL, prune sitemap and llms.txt, loop red sparks and freeze, section headings as h2, 44 px tap targets, JSON-LD fixes.
-2. Owner decisions: "Now" line (open to what), keep or drop `/reading`, `/events`, `/gallery/apps`, hide the Transformers post.
-3. Add the Buttondown production API key and verify a real double-opt-in signup.
-4. Use Search Console to check indexing once property access is available.
+2. Owner decisions: KOREATECH and Sikili dates, "Now" line (open to what), keep or drop `/reading`, `/events`, `/gallery/apps`, hide the Transformers post.
+3. Resume PDF is out of date (no publications, TourCI, 400+ stars, typos).
+4. Add the Buttondown production API key and verify a real double-opt-in signup.
+5. Use Search Console to check indexing once property access is available.
 
 ## Blockers
 Buttondown signups require the production `BUTTONDOWN_API_KEY`. No key was received through the private prompt.
@@ -58,9 +57,8 @@ the SQE paper page. The paper page includes the arXiv identifier in its
 citation and structured data. Vercel build, local typecheck, lint, and all
 14 tests passed. Previous deployment: `dpl_2GSQfBVzjz3FExb7nYWgV3XWrnZk`.
 
-2026-12-06: Vercel deployment `dpl_7kRrgCoxZudH27tCwSAvDCwxJiK6` serves
-`1115142` on the public domain. Verified Home, Research, and Projects at
-320, 390, and 1440 px in both themes. The public CV matches the reviewed
-one-page PDF, the previous CV URL redirects, and the SQE arXiv and Google
-Scholar links are visible. Build, typecheck, lint, and all 14 tests passed.
-Previous deployment: `dpl_9BwDeYvLnEkCthqzfyh3UE63w1we`.
+2026-12-06: Restored the prior production deployment
+`dpl_9BwDeYvLnEkCthqzfyh3UE63w1we` after the owner clarified that the
+request covered the CV only. Verified the homepage and original résumé
+return HTTP 200 and the new CV URL returns HTTP 404 on the public domain.
+The updated CV was delivered separately from the website.

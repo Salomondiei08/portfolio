@@ -52,33 +52,14 @@ export default function Home() {
           <a className="pill-btn min-h-11" href={scholarProfile} target="_blank" rel="noopener noreferrer">
             <SocialIcon name="scholar" />Google Scholar
           </a>
-          <a className="cv min-h-11" href={profile.cv} download>Download CV</a>
           {socials.filter(({ key }) => key !== "scholar").map((s) => (
             <a key={s.key} className="sbtn" href={s.href} aria-label={s.label} title={s.label} {...(s.key === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
               <SocialIcon name={s.key} />
             </a>
           ))}
+          <a className="cv" href={profile.resume} download="Salomon_Diei_Resume.pdf">Resume</a>
         </div>
       </header>
-
-      <section className="section" id="papers">
-        <div className="section-head"><h2>Research papers</h2><Link href="/research">All research</Link></div>
-        {papers.map((p) => (
-          <article className="pub rv" key={p.title}>
-            <time>{p.year}</time>
-            <div>
-              <h3><Link href={p.href}>{p.title}</Link></h3>
-              <p className="venue">{p.authors}. {p.venue}</p>
-              <p className="summary">A study of when query expansion is worth the cost for software-agent memory, evaluated on 4,000 queries.</p>
-              <div className="links">
-                {p.links.filter((l) => l.href !== p.href).map((l) => (
-                  <a key={l.href} href={l.href}>{l.label}</a>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </section>
 
       <section className="tile" aria-label="Research">
         <LearningNetwork />
@@ -98,8 +79,26 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section" id="papers">
+        <div className="section-head"><h2>Research papers</h2><Link href="/research">All research</Link></div>
+        {papers.map((p) => (
+          <article className="pub rv" key={p.title}>
+            <time>{p.year}</time>
+            <div>
+              <h3><Link href={p.href}>{p.title}</Link></h3>
+              <p className="venue">{p.authors}. {p.venue}</p>
+              <div className="links">
+                {p.links.filter((l) => l.href !== p.href).map((l) => (
+                  <a key={l.href} href={l.href}>{l.label}</a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+
       <section className="section" id="projects">
-        <div className="section-head"><h2>Selected engineering projects</h2><Link href="/projects">All projects</Link></div>
+        <div className="section-head"><span>Projects</span><Link href="/projects">All projects</Link></div>
         <div className="plist">
           {projects.map((p) => (
             <a className="proj rv" key={p.name} href={p.href} target="_blank" rel="noopener noreferrer">

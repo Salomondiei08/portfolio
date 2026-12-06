@@ -1,8 +1,3 @@
-## 2026-12-06 Research portfolio and academic CV
-
-1. Moved the SQE publication and CV ahead of the homepage animation and prioritized agent memory and research engineering on the project pages.
-2. Published a one-page academic CV with an editable LaTeX source and aligned the website and CV dates.
-
 ## 2026-12-01 — Research discovery
 
 - Linked the official SQE arXiv record and updated the citation to arXiv:2611.40323.

@@ -47,7 +47,7 @@ function PubList({ items }: { items: Paper[] }) {
   ));
 }
 
-/** Research publications, interests, and talks. */
+/** Research: the goal explained as a live loop, then interests, papers and talks. */
 export default function ResearchPage() {
   const ids = socials.filter((s) => s.key === "scholar" || s.key === "orcid");
   return (
@@ -55,25 +55,19 @@ export default function ResearchPage() {
       <header className="page-head">
         <h1 className="reveal"><span className="ln"><span>Research</span></span></h1>
         <p>
-          I study AI agents and continual learning at DICE Lab, KOREATECH, with {research.advisor}.
-          My work focuses on how agents find useful past experience and how they can consolidate
-          that experience for later tasks.
+          I research AI agents and continual learning at the DICE Lab, KOREATECH, with {research.advisor}. The question I keep
+          coming back to: {research.question.charAt(0).toLowerCase() + research.question.slice(1)}
         </p>
         <div className="pill-btns">
           {ids.map((s) => (
             <a key={s.key} className="pill-btn" href={s.href} target="_blank" rel="noopener noreferrer"><SocialIcon name={s.key} />{s.label}</a>
           ))}
-          <a className="pill-btn min-h-11" href={profile.cv} download>Download CV</a>
+          <a className="pill-btn" href={profile.resume} download="Salomon_Diei_Resume.pdf">Resume</a>
         </div>
       </header>
 
-      <section className="section">
-        <div className="section-head"><h2>Publications</h2></div>
-        <PubList items={papers} />
-      </section>
-
       <section className="section" aria-label="The goal">
-        <div className="section-head"><h2>Research direction</h2></div>
+        <div className="section-head"><span>The goal</span></div>
         <LearningLoop />
         <p className="rv" style={{ maxWidth: "62ch" }}>
           Today most agents start every task from zero. They repeat the same mistakes and forget what worked. I want agents
@@ -83,12 +77,17 @@ export default function ResearchPage() {
       </section>
 
       <section className="section">
-        <div className="section-head"><h2>Research interests</h2></div>
+        <div className="section-head"><span>Interests</span></div>
         <div className="chips rv">{research.interests.map((i) => <span key={i}>{i}</span>)}</div>
       </section>
 
       <section className="section">
-        <div className="section-head"><h2>Talks</h2></div>
+        <div className="section-head"><span>Papers</span></div>
+        <PubList items={papers} />
+      </section>
+
+      <section className="section">
+        <div className="section-head"><span>Talks</span></div>
         <PubList items={talks} />
       </section>
     </>

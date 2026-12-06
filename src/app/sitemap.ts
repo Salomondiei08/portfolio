@@ -7,10 +7,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Static pages with real last-modified dates (update these when pages change)
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}`,              lastModified: new Date("2026-12-06") },
+    { url: `${baseUrl}`,              lastModified: new Date("2026-12-01") },
     { url: `${baseUrl}/blog`,         lastModified: new Date("2026-11-30") },
-    { url: `${baseUrl}/projects`,     lastModified: new Date("2026-12-06") },
-    { url: `${baseUrl}/research`,     lastModified: new Date("2026-12-06") },
+    { url: `${baseUrl}/projects`,     lastModified: new Date("2026-11-30") },
+    { url: `${baseUrl}/research`,     lastModified: new Date("2026-12-01") },
     { url: baseUrl + sqePaper.path,  lastModified: new Date("2026-12-01") },
     { url: `${baseUrl}/gallery/apps`, lastModified: new Date("2026-01-01") },
     { url: `${baseUrl}/reading`,      lastModified: new Date("2026-01-01") },
