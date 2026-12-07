@@ -25,12 +25,14 @@ New site design is live in production (2026-12-01). Next: fixes from the model c
 
 14. Replaced the KOREATECH favicon in the homepage experience row with the university’s [official shield](https://www.koreatech.ac.kr/menu.es?mid=a10101030100).
 
+15. Verified the portfolio URL-prefix property in Google Search Console under Reinvent-Labs and submitted its sitemap.
+
 ## Next Steps
 1. Council fixes: invisible "Open App" buttons on `/gallery/apps`, custom 404, per-page OG image and URL, prune sitemap and llms.txt, loop red sparks and freeze, section headings as h2, 44 px tap targets, JSON-LD fixes.
 2. Owner decisions: KOREATECH and Sikili dates, "Now" line (open to what), keep or drop `/reading`, `/events`, `/gallery/apps`, hide the Transformers post.
 3. Resume PDF is out of date (no publications, TourCI, 400+ stars, typos).
 4. Add the Buttondown production API key and verify a real double-opt-in signup.
-5. Use Search Console to check indexing once property access is available.
+5. Review indexing and search performance in Search Console once reports populate.
 
 ## Blockers
 Buttondown signups require the production `BUTTONDOWN_API_KEY`. No key was received through the private prompt.
@@ -70,3 +72,10 @@ The updated CV was delivered separately from the website.
 at 320 px and 1440 px in both themes. The served PNG matches the source
 asset byte for byte. Build, lint, typecheck, and all 14 tests passed.
 Previous deployment: `dpl_9BwDeYvLnEkCthqzfyh3UE63w1we`.
+
+2026-12-07: Vercel deployment `dpl_DhSaB8AjjrWLbKLFH1uEYguJPAod` serves
+`d65abdc`. The public HTML verification file matched the downloaded file.
+Search Console confirmed ownership and processed `/sitemap.xml` successfully,
+discovering 13 pages. Indexing and performance reports were still processing.
+Vercel build, lint, typecheck, and all 14 tests passed.
+Previous deployment: `dpl_5Z2ng7U4kiAvmXNVubXmC2gmKnqP`.
