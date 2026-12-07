@@ -4,6 +4,8 @@ date: "2026-12-07"
 description: "A plain-language tour of my SQE paper: why coding agents need memory, how memory search works, and what happened when I let the agent rewrite its own questions."
 tags: ["AI", "Agents", "Memory", "Research", "Retrieval"]
 category: "Research"
+coverImage: "/images/blog/sqe/cover.webp"
+coverAlt: "A question searching a grid of saved memories, with one memory found"
 published: true
 ---
 
@@ -24,6 +26,8 @@ So agents keep a memory outside the model. Every step they take is saved as a sm
 ```
 
 Next week, when a similar problem shows up, the agent searches this memory, pulls out the most useful entries and puts them back in its context. This is called *retrieval augmented generation*, or RAG. It only works if the search finds the right entry.
+
+![How an agent's memory works, in four steps: the agent works, every step is saved, a later question searches the memory, and the best matches go back to the model](/images/blog/sqe/how-memory-works.webp "How an agent's memory works")
 
 ## The hard part: questions and memories speak different languages
 
