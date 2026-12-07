@@ -27,6 +27,8 @@ New site design is live in production (2026-12-01). Next: fixes from the model c
 
 15. Verified the portfolio URL-prefix property in Google Search Console under Reinvent-Labs and submitted its sitemap.
 
+16. Published "When should an AI agent search its memory twice?" (`/blog/when-should-an-agent-search-twice`) with four interactive SQE figures, placed with `{{figure:name}}` markers. Facts checked against the paper and seed-42 data.
+
 ## Next Steps
 1. Council fixes: invisible "Open App" buttons on `/gallery/apps`, custom 404, per-page OG image and URL, prune sitemap and llms.txt, loop red sparks and freeze, section headings as h2, 44 px tap targets, JSON-LD fixes.
 2. Owner decisions: KOREATECH and Sikili dates, "Now" line (open to what), keep or drop `/reading`, `/events`, `/gallery/apps`, hide the Transformers post.
@@ -79,3 +81,8 @@ Search Console confirmed ownership and processed `/sitemap.xml` successfully,
 discovering 13 pages. Indexing and performance reports were still processing.
 Vercel build, lint, typecheck, and all 14 tests passed.
 Previous deployment: `dpl_5Z2ng7U4kiAvmXNVubXmC2gmKnqP`.
+
+2026-12-07: Vercel deployment `portfolio-qv24cx4w6` serves `58afbe3`. The SQE
+article returns 200, renders 4 figures, is in the sitemap and on `/blog`. All
+four figures pass click-through checks on production at 1280 px and 360 px with
+no console errors, no horizontal overflow and no buttons under 44 px.
