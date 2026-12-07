@@ -86,3 +86,7 @@ Previous deployment: `dpl_5Z2ng7U4kiAvmXNVubXmC2gmKnqP`.
 article returns 200, renders 4 figures, is in the sitemap and on `/blog`. All
 four figures pass click-through checks on production at 1280 px and 360 px with
 no console errors, no horizontal overflow and no buttons under 44 px.
+
+2026-12-07: Vercel deployment `portfolio-8z324ly8h` serves the theme-following
+SQE figures, cover and memory diagram. Figures pass click-through checks on
+production at 1280 px and 360 px; checked light and dark locally.
