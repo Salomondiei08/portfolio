@@ -35,9 +35,9 @@ function dotClass(c: Cat, step: number) {
 }
 
 const COST = [
-  { label: "Plain search, no rewriting", tokens: 0, found: "68.5%", color: "#fff" },
-  { label: "Rewrite every question", tokens: 899, found: "69.2%", color: "var(--agents)" },
-  { label: "SQE, rewrite only unsure ones", tokens: 405, found: "69.4%", color: "var(--learning)" },
+  { label: "Plain search, no rewriting", tokens: 0, found: "68.5%", color: "var(--viz-dot-on)" },
+  { label: "Rewrite every question", tokens: 899, found: "69.2%", color: "var(--viz-blue)" },
+  { label: "SQE, rewrite only unsure ones", tokens: 405, found: "69.4%", color: "var(--viz-green)" },
 ];
 
 /** Figure 3: what SQE changed, told in five steps over 1,000 dots, ending on the cost comparison. */

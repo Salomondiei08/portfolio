@@ -23,7 +23,7 @@ function stepsFor(score: number): Step[] {
       body: (
         <>
           Best match: <strong>{Math.round(score * 100)}% similar</strong>. {unsure ? "Below the 65% line, so it is unsure." : "Above the 65% line, so it is sure."}
-          <span className="meter" aria-hidden="true"><i style={{ width: `${score * 100}%`, background: unsure ? "var(--agents)" : "var(--learning)" }} /><u /></span>
+          <span className="meter" aria-hidden="true"><i style={{ width: `${score * 100}%`, background: unsure ? "var(--viz-blue)" : "var(--viz-green)" }} /><u /></span>
         </>
       ),
     },

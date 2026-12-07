@@ -55,7 +55,7 @@ export function BeTheGate() {
               <span>{question}</span>
               <span className="conf">
                 <small>sure: {Math.round(score * 100)}%</small>
-                <span className="meter" aria-hidden="true"><i style={{ width: `${score * 100}%`, background: "var(--agents)" }} /></span>
+                <span className="meter" aria-hidden="true"><i style={{ width: `${score * 100}%`, background: "var(--viz-blue)" }} /></span>
               </span>
               {revealed && <span className={`res ${outcome}`}>{effect > 0 ? "Rewrite fixed it" : effect < 0 ? "Rewrite broke it" : "No change"}</span>}
             </button>
