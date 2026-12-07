@@ -1,3 +1,7 @@
+## 2026-12-07 · Search Console verification
+
+Added the Google Search Console ownership verification file for the portfolio URL.
+
 ## 2026-12-06 · KOREATECH logo
 
 Updated the homepage experience row with the official KOREATECH shield.
