@@ -24,7 +24,8 @@ after(async () => { await rm(root, { recursive: true, force: true }); });
 test("list and full article use the same frontmatter defaults and raw reading time", async () => {
   const [metadata] = posts.getAllPosts("blog");
   assert.deepEqual(metadata, { slug: "article", title: "Article", date: "2026-11-01", description: "", coverImage: "/image.jpg", coverAlt: "", tags: ["AI"], published: true, readingTime: 1, lang: "en", category: "Notes" });
-  const { content, ...detail } = await posts.getPostBySlug("blog", "article");
+  const { content, blocks, ...detail } = await posts.getPostBySlug("blog", "article");
+  assert.deepEqual(blocks, [{ html: content.trim() }]);
   assert.deepEqual(detail, metadata);
   assert.match(content, /<h1>Hello<\/h1>/);
 });
@@ -53,4 +54,11 @@ test("lists keep one entry per translated article, preferring English", () => {
     { ...base, slug: "fr-only", lang: "fr" },
   ]);
   assert.deepEqual(list.map((p) => p.slug), ["en-post", "fr-only"]);
+});
+
+test("figure markers split article HTML into HTML and figure blocks", () => {
+  const html = "<p>Intro</p>\n<p>{{figure:sqe-search}}</p>\n<p>Middle</p>\n<p>{{figure:sqe-gate}}</p>\n";
+  assert.deepEqual(posts.splitFigures(html), [{ html: "<p>Intro</p>" }, { figure: "sqe-search" }, { html: "<p>Middle</p>" }, { figure: "sqe-gate" }]);
+  assert.deepEqual(posts.splitFigures("<p>No figures</p>"), [{ html: "<p>No figures</p>" }]);
+  assert.deepEqual(posts.splitFigures("<p>Inline {{figure:x}} stays text</p>"), [{ html: "<p>Inline {{figure:x}} stays text</p>" }]);
 });

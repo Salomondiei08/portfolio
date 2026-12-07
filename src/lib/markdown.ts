@@ -36,8 +36,13 @@ function calculateReadingTime(content: string): number {
   return Math.max(1, Math.ceil(wordCount / 200));
 }
 
+/** A run of article HTML, or an interactive figure placed with `{{figure:name}}` in the markdown. */
+export type PostBlock = { html: string } | { figure: string };
+
 export interface Post extends PostMeta {
   content: string;
+  /** The content split around figure markers. Posts without markers have a single HTML block. */
+  blocks: PostBlock[];
 }
 
 export interface BlogGalleryImage {
@@ -108,7 +113,27 @@ export async function getPostBySlug(type: "blog" | "notes", slug: string): Promi
   const parsed = matter(fileContents);
   const processedContent = await remark().use(remarkGfm).use(html).process(parsed.content);
 
-  return { ...postMetadata(slug, parsed), content: toFigures(processedContent.toString()) };
+  const content = toFigures(processedContent.toString());
+  return { ...postMetadata(slug, parsed), content, blocks: splitFigures(content) };
+}
+
+/**
+ * Split rendered HTML around paragraphs that only hold a figure marker, `{{figure:name}}`.
+ * The page renders each name as an interactive component; everything else stays plain HTML.
+ */
+export function splitFigures(htmlContent: string): PostBlock[] {
+  const blocks: PostBlock[] = [];
+  const marker = /<p>\{\{figure:([a-z0-9-]+)\}\}<\/p>\s*/g;
+  let last = 0;
+  for (const match of htmlContent.matchAll(marker)) {
+    const before = htmlContent.slice(last, match.index).trim();
+    if (before) blocks.push({ html: before });
+    blocks.push({ figure: match[1] });
+    last = (match.index ?? 0) + match[0].length;
+  }
+  const rest = htmlContent.slice(last).trim();
+  if (rest || blocks.length === 0) blocks.push({ html: rest });
+  return blocks;
 }
 
 /**

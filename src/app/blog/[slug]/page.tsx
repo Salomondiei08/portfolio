@@ -5,6 +5,7 @@ import { getAllPostSlugs, getPostBySlug, getAllPosts, primaryPosts, type PostMet
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import { PostScene, type SceneName } from "@/components/site/PostScene";
+import { ArticleFigure } from "@/components/viz/ArticleFigure";
 import { BlogNewsletterWidget } from "@/components/portfolio/BlogNewsletterWidget";
 
 interface Props {
@@ -174,7 +175,13 @@ export default async function BlogPostPage({ params }: Props) {
             <Image src={post.coverImage} alt={post.coverAlt || post.title} fill sizes="(max-width: 760px) 100vw, 720px" priority />
           </div>
         )}
-        <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.content }} />
+        {post.blocks.map((block, i) =>
+          "figure" in block ? (
+            <ArticleFigure key={i} name={block.figure} />
+          ) : (
+            <div key={i} className="blog-content" dangerouslySetInnerHTML={{ __html: block.html }} />
+          ),
+        )}
       </article>
 
       <div className="post-after">
