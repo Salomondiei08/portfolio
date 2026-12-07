@@ -19,6 +19,8 @@ Updated the homepage experience row with the official KOREATECH shield.
 
 ## Version History
 
+- 2026-12-07: New article, "When should an AI agent search its memory twice?", explaining the SQE paper in plain language with four interactive figures. Articles can now place interactive figures with `{{figure:name}}`.
+
 - 2026-12-01: Each article opens with its own animation instead of a static cover: the Hermes agent calling its tools, the AI-written compiler passing the kernel and failing the freshman code, self-attention over a sentence, and Shenzhen at night. Cover images remain for link previews.
 
 - 2026-11-30: Writing gets categories (Guides, Experiments, Field notes) with filters, EN/FR badges and a language switch on translated articles. The Hermes guide now exists in English and French with cropped screenshots, captions and a new cover. China photos fixed (they showed sideways).
