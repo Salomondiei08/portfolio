@@ -2,14 +2,17 @@
 
 import { useState } from "react";
 
-const QUESTION = "Which pattern did I use to find groups of digits?";
+const QUESTION = "What happened in the test that checks an empty module name?";
 
-/** A small, simplified memory built around a real case from the experiment (the DIGIT_GROUP step, q_0014). */
+/**
+ * A small, simplified memory built around a real case from the experiment (seed 42, q_0168): meaning search
+ * ranked the right step first, word search did not have it in its top 10. The other three cards are invented.
+ */
 const MEMORIES = [
-  { title: "Found the digit-group regex", code: 'DIGIT_GROUP = re.compile(r"(\\d)")', words: [] as string[] },
-  { title: "Wrote notes about user groups", code: "groups: admins, editors, digits team", words: ["groups", "digits"] },
-  { title: "Searched for a pattern in the docs", code: 'grep "pattern" README.md', words: ["pattern"] },
-  { title: "Fixed a test about phone numbers", code: 'assert parse("010") == "010"', words: [] },
+  { title: "Ran the test for an empty module name", code: "test_raises_exception_for_empty_modname PASSED", words: [] as string[] },
+  { title: "Renamed a module in the setup file", code: "module name: test-helpers", words: ["module", "name", "test"] },
+  { title: "Checked what happened to a user record", code: "User.objects.get(name=\"\")  # empty", words: ["name", "empty"] },
+  { title: "Read the logging config", code: "logging.basicConfig(level=INFO)", words: [] },
 ];
 const PICK = { words: 1, meaning: 0 } as const;
 type Mode = keyof typeof PICK;
@@ -29,7 +32,7 @@ export function SearchTwoWays() {
     <>
       <div className="ask">
         <span className="who" aria-hidden="true">?</span>
-        <p className="bubble">{mode === "words" ? highlight(QUESTION, ["groups", "digits", "pattern"]) : QUESTION}</p>
+        <p className="bubble">{mode === "words" ? highlight(QUESTION, ["test", "module", "name", "empty"]) : QUESTION}</p>
       </div>
       <ul className="mems">
         {MEMORIES.map((m, i) => {
@@ -51,16 +54,16 @@ export function SearchTwoWays() {
         {mode === null && "The right memory is the first one. Which search finds it? Tap a button."}
         {mode === "words" && (
           <>
-            <strong>Wrong memory.</strong> Word matching grabs the note that shares &ldquo;groups&rdquo; and &ldquo;digits&rdquo;. The right memory says <code>DIGIT_GROUP</code>, which shares no plain word with the question.
+            <strong>Wrong memory.</strong> Word matching grabs the note that shares &ldquo;module&rdquo;, &ldquo;name&rdquo; and &ldquo;test&rdquo;. The right memory says <code>empty_modname</code>, one long word that the question never uses.
           </>
         )}
         {mode === "meaning" && (
           <>
-            <strong>Right memory.</strong> Meaning search understands that &ldquo;groups of digits&rdquo; and <code>DIGIT_GROUP</code> are about the same thing. In my tests it found the right memory 69 times out of 100, against 30 for word matching.
+            <strong>Right memory.</strong> Meaning search understands that &ldquo;empty module name&rdquo; and <code>empty_modname</code> are about the same thing. In my tests it found the right memory in its top five 69 times out of 100, against 30 for word matching.
           </>
         )}
       </p>
-      <p className="note">Simplified example based on a real question from the experiment. The real memory holds 5,000 steps.</p>
+      <p className="note">Simplified from a real search in the experiment: meaning search ranked this memory first, word matching did not have it in its top 10. The real memory holds 5,000 steps.</p>
     </>
   );
 }

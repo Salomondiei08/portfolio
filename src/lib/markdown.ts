@@ -120,6 +120,7 @@ export async function getPostBySlug(type: "blog" | "notes", slug: string): Promi
 /**
  * Split rendered HTML around paragraphs that only hold a figure marker, `{{figure:name}}`.
  * The page renders each name as an interactive component; everything else stays plain HTML.
+ * The marker must be a top-level paragraph: inside a list or quote it would split an open element.
  */
 export function splitFigures(htmlContent: string): PostBlock[] {
   const blocks: PostBlock[] = [];

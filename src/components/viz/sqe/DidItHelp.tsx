@@ -28,14 +28,14 @@ const CAPTIONS: React.ReactNode[] = [
 /** Which look a dot has at a given step of the story. */
 function dotClass(c: Cat, step: number) {
   if (step === 0) return "";
-  if (step === 1) return c === "both" || c === "lost" ? "f" : "";
+  if (step === 1) return c === "both" ? "f" : "";
   if (c === "rescued") return "r";
   if (c === "lost") return "l";
   return step === 2 && c === "both" ? "f" : "";
 }
 
 const COST = [
-  { label: "Plain search, no AI", tokens: 0, found: "68.5%", color: "#fff" },
+  { label: "Plain search, no rewriting", tokens: 0, found: "68.5%", color: "#fff" },
   { label: "Rewrite every question", tokens: 899, found: "69.2%", color: "var(--agents)" },
   { label: "SQE, rewrite only unsure ones", tokens: 405, found: "69.4%", color: "var(--learning)" },
 ];
@@ -75,7 +75,7 @@ export function DidItHelp() {
         <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</button>
         <button type="button" disabled={step === last} onClick={() => setStep(step + 1)}>{step === last ? "Done" : "Next"}</button>
       </div>
-      <p className="note">Real results from 4,000 test questions, scaled to 1,000. Dot positions are shuffled. Tokens: AI tokens per question in one measured run.</p>
+      <p className="note">Real results from 4,000 test questions, scaled to 1,000. Dot positions are shuffled. Tokens: what the AI model is billed by, per question, in one measured run.</p>
     </>
   );
 }

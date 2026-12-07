@@ -21,7 +21,7 @@ export const GATE_HANDS: GateQuery[][] = [
     ],
     [
       "What error did I encounter when I tried to run the reproduction script to…",
-      0.71,
+      0.72,
       0
     ],
     [
