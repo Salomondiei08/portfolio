@@ -3,10 +3,9 @@ title: "Welcome to My Blog"
 date: "2024-01-15"
 description: "An introduction to my blog where I share thoughts on AI, machine learning, and research."
 tags: ["AI", "Introduction", "Personal"]
-published: true
+category: "Notes"
+published: false
 ---
-
-# Welcome to My Blog
 
 Hello and welcome! I'm excited to launch this blog where I'll be sharing my thoughts, experiences, and insights from the world of AI and machine learning.
 

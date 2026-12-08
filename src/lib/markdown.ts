@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
+import remarkGfm from "remark-gfm";
 
 const contentDirectory = path.join(process.cwd(), "content");
 
@@ -16,6 +17,14 @@ export interface PostMeta {
   tags?: string[];
   published?: boolean;
   readingTime: number;
+  /** Language of the article. Posts without one are English. */
+  lang: "en" | "fr";
+  /** Writing category shown as a filter on /blog. */
+  category: string;
+  /** Slug of the same article in the other language, if it exists. */
+  translation?: string;
+  /** Animated header scene drawn by PostScene, in place of the cover image. */
+  animation?: string;
 }
 
 /**
@@ -27,8 +36,13 @@ function calculateReadingTime(content: string): number {
   return Math.max(1, Math.ceil(wordCount / 200));
 }
 
+/** A run of article HTML, or an interactive figure placed with `{{figure:name}}` in the markdown. */
+export type PostBlock = { html: string } | { figure: string };
+
 export interface Post extends PostMeta {
   content: string;
+  /** The content split around figure markers. Posts without markers have a single HTML block. */
+  blocks: PostBlock[];
 }
 
 export interface BlogGalleryImage {
@@ -39,13 +53,31 @@ export interface BlogGalleryImage {
   date: string;
 }
 
+/** Apply the same frontmatter defaults to list cards and full articles. */
+function postMetadata(slug: string, { data, content }: ReturnType<typeof matter>): PostMeta {
+  return {
+    slug,
+    title: data.title || slug,
+    date: data.date || new Date().toISOString(),
+    description: data.description || "",
+    coverImage: data.coverImage || undefined,
+    coverAlt: data.coverAlt || "",
+    tags: data.tags || [],
+    published: data.published !== false,
+    readingTime: calculateReadingTime(content),
+    lang: data.lang === "fr" ? "fr" : "en",
+    category: data.category || "Notes",
+    ...(data.translation ? { translation: data.translation } : {}),
+    ...(data.animation ? { animation: data.animation } : {}),
+  };
+}
+
 /**
  * Get all posts from a content directory (blog or notes)
  */
 export function getAllPosts(type: "blog" | "notes"): PostMeta[] {
   const directory = path.join(contentDirectory, type);
 
-  // Create directory if it doesn't exist
   if (!fs.existsSync(directory)) {
     fs.mkdirSync(directory, { recursive: true });
     return [];
@@ -58,19 +90,7 @@ export function getAllPosts(type: "blog" | "notes"): PostMeta[] {
       const slug = fileName.replace(/\.md$/, "");
       const fullPath = path.join(directory, fileName);
       const fileContents = fs.readFileSync(fullPath, "utf8");
-      const { data, content } = matter(fileContents);
-
-      return {
-        slug,
-        title: data.title || slug,
-        date: data.date || new Date().toISOString(),
-        description: data.description || "",
-        coverImage: data.coverImage || undefined,
-        coverAlt: data.coverAlt || "",
-        tags: data.tags || [],
-        published: data.published !== false,
-        readingTime: calculateReadingTime(content),
-      };
+      return postMetadata(slug, matter(fileContents));
     })
     .filter((post) => post.published)
     .sort((a, b) => (new Date(b.date).getTime() - new Date(a.date).getTime()));
@@ -90,23 +110,57 @@ export async function getPostBySlug(type: "blog" | "notes", slug: string): Promi
   }
 
   const fileContents = fs.readFileSync(fullPath, "utf8");
-  const { data, content } = matter(fileContents);
+  const parsed = matter(fileContents);
+  const processedContent = await remark().use(remarkGfm).use(html).process(parsed.content);
 
-  const processedContent = await remark().use(html).process(content);
-  const contentHtml = processedContent.toString();
+  const content = toFigures(processedContent.toString());
+  return { ...postMetadata(slug, parsed), content, blocks: splitFigures(content) };
+}
 
-  return {
-    slug,
-    title: data.title || slug,
-    date: data.date || new Date().toISOString(),
-    description: data.description || "",
-    coverImage: data.coverImage || undefined,
-    coverAlt: data.coverAlt || "",
-    tags: data.tags || [],
-    published: data.published !== false,
-    readingTime: calculateReadingTime(content),
-    content: contentHtml,
-  };
+/**
+ * Split rendered HTML around paragraphs that only hold a figure marker, `{{figure:name}}`.
+ * The page renders each name as an interactive component; everything else stays plain HTML.
+ * The marker must be a top-level paragraph: inside a list or quote it would split an open element.
+ */
+export function splitFigures(htmlContent: string): PostBlock[] {
+  const blocks: PostBlock[] = [];
+  const marker = /<p>\{\{figure:([a-z0-9-]+)\}\}<\/p>\s*/g;
+  let last = 0;
+  for (const match of htmlContent.matchAll(marker)) {
+    const before = htmlContent.slice(last, match.index).trim();
+    if (before) blocks.push({ html: before });
+    blocks.push({ figure: match[1] });
+    last = (match.index ?? 0) + match[0].length;
+  }
+  const rest = htmlContent.slice(last).trim();
+  if (rest || blocks.length === 0) blocks.push({ html: rest });
+  return blocks;
+}
+
+/**
+ * Turn paragraphs that only hold images into figures. The markdown image title becomes the caption
+ * (`![alt](src "caption")`), and images on consecutive lines become a side-by-side gallery.
+ * Every image loads lazily so long guides do not download all screenshots up front.
+ */
+export function toFigures(htmlContent: string): string {
+  return htmlContent
+    .replace(/<p>((?:<img [^>]*>\s*)+)<\/p>/g, (_match, images: string) => {
+      const imgs = images.trim().split(/\s*(?=<img )/);
+      const captions = imgs.map((img) => img.match(/ title="([^"]*)"/)?.[1]).filter(Boolean);
+      const cls = imgs.length > 1 ? ` class="gallery"` : "";
+      const caption = captions.length ? `<figcaption>${captions.join(" · ")}</figcaption>` : "";
+      return `<figure${cls}>${imgs.join("")}${caption}</figure>`;
+    })
+    .replace(/<img /g, '<img loading="lazy" decoding="async" ');
+}
+
+/**
+ * One entry per article for lists: when an article exists in English and French, keep the English one
+ * (it links to the French version through `translation`).
+ */
+export function primaryPosts(posts: PostMeta[]): PostMeta[] {
+  const slugs = new Set(posts.map((p) => p.slug));
+  return posts.filter((p) => p.lang === "en" || !p.translation || !slugs.has(p.translation));
 }
 
 /**

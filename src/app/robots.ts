@@ -5,8 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/_next/"],
+      disallow: "/api/",
     },
-    sitemap: "https://salomondiei.com/sitemap.xml",
+    sitemap: "https://salomon.reinvent-labs.com/sitemap.xml",
   };
 }

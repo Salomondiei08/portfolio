@@ -1,0 +1,36 @@
+.notice {
+  position: fixed;
+  inset: auto 0.75rem 0.75rem;
+  z-index: 60;
+  max-width: 26rem;
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  margin-inline: auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.16);
+}
+.title { font-size: 0.9rem; font-weight: 600; }
+.details { margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.5; color: var(--muted-foreground); }
+.details summary { display: list-item; min-height: 2.75rem; width: fit-content; padding-block: 0.5rem; cursor: pointer; }
+.details p { margin-bottom: 0.5rem; }
+.actions { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
+.actions button, .preference {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.actions button { flex: 1; }
+.actions .accept { background: var(--foreground); color: var(--background); }
+.preference { position: fixed; bottom: 0.75rem; left: 0.75rem; z-index: 60; max-width: calc(100vw - 1.5rem); }
+.error { margin-block: 0.5rem; font-size: 0.8rem; }
+.notice button:focus-visible, .details summary:focus-visible, .preference:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }

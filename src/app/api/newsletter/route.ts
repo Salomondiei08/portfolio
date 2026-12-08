@@ -1,59 +1,46 @@
 import { NextRequest, NextResponse } from "next/server";
 
-/**
- * POST /api/newsletter
- *
- * Subscribes an email address to the Buttondown newsletter.
- *
- * Setup:
- *   1. Create a free account at https://buttondown.com
- *   2. Go to Settings → API Keys and generate a key
- *   3. Add BUTTONDOWN_API_KEY=<your-key> to your .env.local file
- */
-export async function POST(req: NextRequest) {
-  const { email } = await req.json();
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const providerError = { error: "Could not subscribe. Please try again." };
 
-  if (!email || typeof email !== "string" || !email.includes("@")) {
+/** Start a Buttondown subscription with its default email confirmation. */
+export async function POST(req: NextRequest) {
+  const body: { email?: unknown } | null = await req.json().catch(() => null);
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
+
+  if (email.length > 254 || !emailPattern.test(email)) {
     return NextResponse.json({ error: "A valid email address is required." }, { status: 400 });
   }
 
   const apiKey = process.env.BUTTONDOWN_API_KEY;
-
   if (!apiKey) {
     console.error("BUTTONDOWN_API_KEY is not set");
     return NextResponse.json(
       { error: "Newsletter is not configured yet. Please try again later." },
-      { status: 500 }
+      { status: 503 },
     );
   }
 
-  const res = await fetch("https://api.buttondown.email/v1/subscribers", {
-    method: "POST",
-    headers: {
-      Authorization: `Token ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ email_address: email }),
-  });
+  try {
+    const response = await fetch("https://api.buttondown.com/v1/subscribers", {
+      method: "POST",
+      headers: {
+        Authorization: `Token ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email_address: email }),
+      signal: AbortSignal.timeout(8000),
+    });
 
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-
-    // Buttondown returns a specific error when already subscribed
-    const alreadySubscribed =
-      JSON.stringify(data).toLowerCase().includes("already subscribed") ||
-      res.status === 409;
-
-    if (alreadySubscribed) {
-      return NextResponse.json({ message: "You are already subscribed!" });
+    if (response.ok) {
+      return NextResponse.json({ message: "Check your inbox for a confirmation email." });
     }
 
-    console.error("Buttondown API error:", res.status, data);
-    return NextResponse.json(
-      { error: "Could not subscribe. Please try again." },
-      { status: 500 }
-    );
+    // Buttondown errors can contain the subscriber's email address.
+    console.error("Buttondown subscription failed", response.status);
+    return NextResponse.json(providerError, { status: response.status === 429 ? 429 : 502 });
+  } catch {
+    console.error("Buttondown subscription request failed");
+    return NextResponse.json(providerError, { status: 502 });
   }
-
-  return NextResponse.json({ message: "Subscribed successfully!" });
 }

@@ -1,200 +1,66 @@
 ---
-title: "9 Days in China — What Shenzhen Taught Me About the Future of Technology and Building Things"
+title: "9 Days in China: What Shenzhen Taught Me About Building Things"
 date: "2026-01-31"
-description: "From cashless payments to drone deliveries, here’s why this trip completely changed my perspective."
+description: "Phone payments everywhere, trains every few minutes, silent electric streets and a market with every component you can think of. Notes from nine days in China."
 tags: ["China", "Shenzhen", "Travel", "Technology", "AI", "Hardware"]
-coverImage: "/images/blog/ai-ad-shenzen.jpeg"
+coverImage: "/images/blog/ai-ad-shenzen.webp"
 coverAlt: "AI advertisement at the Shenzhen airport"
+category: "Field notes"
+animation: "city"
+lang: "en"
+translation: "9-jours-en-chine-shenzhen"
 published: true
 ---
 
-# 9 Days in China — What Shenzhen Taught Me About the Future of Technology and Building Things
+I recently spent nine days in China, going from Qingdao to Jinan, then Guangzhou, then Shenzhen. I liked every city, but Shenzhen is the one I keep thinking about.
 
-*From cashless payments to drone deliveries, here’s why this trip completely changed my perspective.*
+The first thing I saw after getting off the plane was an advertisement for AI. In most airports that wall goes to a watch brand or a tourism board. Here it was iFlytek, selling AI for company purchasing, and it told me a lot about the city before I had even left the terminal.
 
----
+![AI advertisement at the Shenzhen airport](/images/blog/ai-ad-shenzen.webp "The first ad I saw in Shenzhen was for AI, not for a luxury brand.")
 
-## Arrival — First impression: AI everywhere
+## Paying with your phone, everywhere
 
-I recently spent nine days traveling across China, moving between **Qingdao → Jinan → Guangzhou → Shenzhen**.
+At home I still think about how to pay: cash or card, whether the terminal takes my card, what fee my bank will add. In China I stopped thinking about it after the first day.
 
-Each city was interesting in its own way.
+WeChat Pay and Alipay work everywhere. I used them at street food stalls, metro gates, taxis, convenience stores and tiny local shops. I linked my foreign bank card once, at the start, and never touched cash for the rest of the trip.
 
-But Shenzhen?
+## Trains every few minutes
 
-Shenzhen felt different.
+Public transport in Shenzhen is the best I have used. There was almost always a metro station within five to ten minutes of where I was standing, trains came every few minutes, and a ride cost very little. Between cities I took the high-speed train, which was just as easy.
 
-The moment I walked out of the plane, the first thing I saw was an **AI advertisement inside the airport**.
+When transport works like this, you plan your day around what you want to see instead of around the timetable.
 
-Not luxury brands.
-Not tourism ads.
-AI.
+![Me in front of Shenzhen North station](/images/blog/shenzen-station.webp "Shenzhen North, where the high-speed trains from other cities arrive.")
 
-It immediately set the tone.
+## A quiet city
 
-This wasn’t just another big city — it felt like landing in a place designed for builders.
+The streets were quiet, and it took me a moment to understand why. The buses in Shenzhen are electric, most taxis are electric, and a lot of private cars are too. You hear tyres and voices, not engines. The air felt cleaner than in most big cities I have visited, and walking around was more pleasant because of it.
 
-![Shenzhen skyline at night](/images/blog/skyline-shenzen.jpeg)
-*The city’s skyline felt like a preview of the future.*
+![Shenzhen towers at night](/images/blog/skyline-shenzen.webp "Downtown Shenzhen at night.")
 
----
+## Huaqiangbei, the electronics market
 
-## Payments: the most frictionless system I’ve ever used
+Then I went to Huaqiangbei. It is a district of electronics malls, floor after floor of stalls selling sensors, chips, screens, batteries, cameras, drone parts and modules I could not name.
 
-In most countries, you still think about:
-- cash or card?
-- Apple Pay or terminal?
-- foreign fees?
+If you build hardware, this is the place. You can design something in the morning, buy every part for it in the afternoon, and talk to someone who can manufacture it before the day ends. Elsewhere, the same loop takes weeks of shipping and several middlemen. It made sense to me why companies like DJI, Huawei and Tencent grew up here.
 
-In China, you don’t think at all.
+## Things I had only seen in videos
 
-You just scan.
+Some of what I saw I had only seen online before: food delivered by drone, self-driving taxis on public roads, robots and smart devices in shopping malls, AI glasses on sale next to phones. People around me treated all of it as normal.
 
-WeChat Pay and Alipay work **literally everywhere**:
-- street food vendors
-- metro gates
-- taxis
-- convenience stores
-- tiny local shops
+![Selfie wearing AI glasses](/images/blog/ai-glasses.webp "Trying on a pair of AI glasses.")
 
-I linked my foreign bank card once and didn’t touch cash for the entire trip.
+![Sitting in an EHang 216 passenger drone](/images/blog/helicopter-shenzen.webp "Sitting in an EHang 216, a passenger drone built to fly without a pilot.")
 
-Payments became invisible — which is exactly what good technology should feel like.
+## Cheaper than I expected
 
----
+Shenzhen was also cheaper than I expected for a city of that size. Food was cheap and very good, transport cost almost nothing, and daily expenses were reasonable. I think that is part of why there are so many founders and engineers there: rent and food take less of your money and attention, so you have more left for the thing you are building.
 
-## Transportation that actually respects your time
+![Shenzhen Sea World sign at night](/images/blog/sea-world-shenzen.webp "Shenzhen Sea World at night.")
+![A plaza in Shenzhen in the evening](/images/blog/boat-shenzen.webp "Out for a walk in the evening.")
 
-China’s public transport is honestly world-class.
+## What I took home
 
-Especially in Shenzhen:
-- a station is almost always within 5–10 minutes
-- trains come every few minutes
-- everything is clean, cheap, and reliable
+I work in AI and I build products, and I used to think new technology came mostly from good ideas. Shenzhen showed me how much depends on what surrounds the ideas: payments that never get in the way, transport that gets you anywhere quickly, and factories and parts close enough to turn a prototype into a product in days. All of it makes building faster.
 
-Even intercity travel was smooth thanks to high-speed trains between cities.
-
-It sounds simple, but when transportation “just works,” your whole experience of a city changes.
-
-You spend time exploring — not waiting.
-
-![Shenzhen rail station](/images/blog/shenzen-station.jpeg)
-*Fast, clean, and always on time.*
-
----
-
-## Electric city = quieter, cleaner, calmer
-
-One thing I noticed immediately: the streets felt… quiet.
-
-That’s because Shenzhen has:
-- fully electric public buses
-- most taxis electric
-- tons of personal EVs
-
-The result:
-Less noise.
-Better air.
-More comfortable streets.
-
-It genuinely felt healthier than many large cities I’ve visited.
-
-![Sea World district](/images/blog/sea-world-shenzen.jpeg)
-*Calmer streets and cleaner air made the city feel more livable.*
-
----
-
-## Huaqiangbei — the hardware builder’s playground
-
-Then I discovered Huaqiangbei.
-
-And honestly… it blew my mind.
-
-Imagine:
-- floors and floors of components
-- sensors, chips, screens, batteries
-- drones, cameras, modules
-- every part you might ever need
-
-If you’re building hardware or robotics, this place feels unreal.
-
-You can:
-
-prototype → source parts → negotiate → manufacture
-
-All in the same day.
-No months of shipping delays.
-No endless middlemen.
-
-Now I understand why companies like DJI, Huawei, and Tencent are based here.
-
-The ecosystem makes speed possible.
-
-![Huaqiangbei tech district](/images/blog/ai-glasses.jpeg)
-*Hardware and AI are everywhere — even in everyday retail displays.*
-
----
-
-## Everyday life feels futuristic
-
-This is the part that surprised me most.
-
-Some things that felt straight out of sci-fi:
-
-- ordering food delivered by drone
-- autonomous taxis operating on public roads
-- robots and smart devices showcased in malls
-- AI and hardware startups everywhere
-
-It’s not demo tech.
-
-It’s daily life.
-
-Technology isn’t theoretical here — it’s deployed.
-
-![Drone and skyline view](/images/blog/helicopter-shenzen.jpeg)
-*Everyday life feels like a demo that already shipped.*
-
----
-
-## Lifestyle & cost of living
-
-Another surprise: it’s actually affordable.
-
-- food is cheap and delicious
-- transport costs almost nothing
-- daily expenses are reasonable for a megacity
-
-You can focus on building instead of surviving.
-
-Which explains why there are so many founders and engineers around.
-
-![Shenzhen waterfront](/images/blog/boat-shenzen.jpeg)
-*Even the waterfront felt built for momentum.*
-
----
-
-## Final thoughts — why this trip mattered to me
-
-As someone working in AI and building products, this trip reframed something important:
-
-Innovation isn’t just about ideas.
-
-It’s about **infrastructure**.
-
-China — and especially Shenzhen — has:
-- frictionless payments
-- efficient transport
-- manufacturing at your doorstep
-- rapid prototyping
-- fast tech adoption
-
-It’s a city optimized for execution.
-
-And for builders, that’s everything.
-
-I didn’t just visit Shenzhen.
-
-I studied it.
-
-And I’m definitely going back.
+I went as a tourist and spent most of the trip taking notes. I want to go back.
