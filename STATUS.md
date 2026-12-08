@@ -1,7 +1,7 @@
 # Status
 
 ## Current Focus
-Articles: French versions, share cards, new figures and rewrites are committed on the branch (2026-12-08), not yet deployed. Next: owner review of the rewritten texts, then deploy.
+Articles: French versions, share cards, new figures and rewrites are live in production (2026-12-08). Next: check a share preview on LinkedIn and X, then the council fixes below.
 
 ## Branch
 `feat/research-redesign-20261130` (worktree `portfolio-redesign-20261130`), pushed. Production is deployed with the Vercel CLI (`vercel deploy` then `vercel promote`), not from `main`. A PR into `main` records the release.
@@ -32,7 +32,7 @@ Articles: French versions, share cards, new figures and rewrites are committed o
 17. 2026-12-08: French version of every article (SQE, China, compiler, transformers; Hermes already had one). Figures take the article language. Generated 1200x630 share card per article at `/og/<slug>` (`src/app/og/[slug]/route.tsx`, fonts and cropped covers in `src/app/og/`). SQE article has a `memory` header scene. Transformers guide rewritten with four figures (`attn-explorer`, `attn-math`, `attn-heads`, `attn-position`); compiler article rewritten with `ccc-numbers` and `ccc-tries`. China photos matched to their captions and text rewritten.
 
 ## Next Steps
-0. Owner review of the rewritten China, compiler and transformers texts and the French versions, then deploy with `vercel deploy` and `vercel promote`. After deploy, check a share preview (LinkedIn Post Inspector, X card) for one article.
+0. Check a share preview for one article in LinkedIn Post Inspector and on X (needs the owner's login).
 1. Council fixes: invisible "Open App" buttons on `/gallery/apps`, custom 404, per-page OG image and URL, prune sitemap and llms.txt, loop red sparks and freeze, section headings as h2, 44 px tap targets, JSON-LD fixes.
 2. Owner decisions: KOREATECH and Sikili dates, "Now" line (open to what), keep or drop `/reading`, `/events`, `/gallery/apps`, hide the Transformers post.
 3. Resume PDF is out of date (no publications, TourCI, 400+ stars, typos).
@@ -43,6 +43,8 @@ Articles: French versions, share cards, new figures and rewrites are committed o
 Buttondown signups require the production `BUTTONDOWN_API_KEY`. No key was received through the private prompt.
 
 ## Last Verified
+2026-12-08: Vercel deployment `dpl_8QR3ozwriBxBDD7ZxzqSRCpaRQNS` serves `756a0f8` in production. All 11 article URLs, `/`, `/blog`, `/research`, `/links` return 200; `/og/<slug>` returns image/png and is the og:image and twitter:image of each article; hreflang links EN and FR. Live Chrome check at 320, 390 and 1280 px: no console errors, no horizontal overflow. `vercel promote` needs `--scope salomondiei08s-projects`. Previous deployment: `dpl_E9T19pJouYugXrLzX68ZMJdpJDm7`.
+
 2026-12-08: tsc, lint, `npm test` (15 pass) and `next build` green; 11 share cards prerendered and served as image/png locally. Local production server in Chrome: no console errors, no horizontal overflow on the transformers, compiler, SQE, China and French SQE articles at 320, 390, 760 and 1280 px; every figure captured and checked in EN and FR. Light theme not checked in screenshots.
 
 2026-12-01: tsc, lint, `npm test` (14 pass), build green. Production: all main routes 200, `/about` 308 to `/`, `s.reinvent-labs.com` redirects to `/links`, no console errors or horizontal overflow at 1280 px and 390 px.
