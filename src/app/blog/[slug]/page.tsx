@@ -34,9 +34,8 @@ export async function generateMetadata({ params }: Props) {
     return { title: "Post Not Found" };
   }
 
-  const ogImage = post.coverImage
-    ? `${baseUrl}${post.coverImage}`
-    : `${baseUrl}/images/salomon.JPG`;
+  // Share card generated per article by src/app/og/[slug]/route.tsx.
+  const ogImage = `${baseUrl}/og/${slug}`;
 
   return {
     title: `${post.title} | Salomon Diei`,
@@ -57,7 +56,7 @@ export async function generateMetadata({ params }: Props) {
       url: `${baseUrl}/blog/${slug}`,
       siteName: "Salomon Diei",
       locale: UI[post.lang].locale.replace("-", "_"),
-      images: [{ url: ogImage, width: 1200, height: 630, alt: post.coverAlt || post.title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: post.title, type: "image/png" }],
     },
     twitter: {
       card: "summary_large_image",
@@ -80,9 +79,8 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   const baseUrl = "https://salomon.reinvent-labs.com";
-  const ogImage = post.coverImage
-    ? `${baseUrl}${post.coverImage}`
-    : `${baseUrl}/images/salomon.JPG`;
+  // Share card generated per article by src/app/og/[slug]/route.tsx.
+  const ogImage = `${baseUrl}/og/${slug}`;
 
   const ui = UI[post.lang];
   // Other articles, without this one or its translation.
