@@ -1,3 +1,11 @@
+## 2026-12-08 · Articles in French, share cards, new figures
+
+1. Every article now has a French version, with a language switch at the top. Interactive figures follow the article's language.
+2. Each article gets its own share image (title, category, cover or drawn pattern) for LinkedIn, X and WhatsApp previews.
+3. The SQE article opens with its own animation: a search through the memory, the 65% check, and four rewrites finding the right step.
+4. The transformers guide is rewritten from scratch with four interactive figures. The compiler article gets two figures. Both read more plainly.
+5. The China article's photos now match their captions, and the text reads more plainly.
+
 ## 2026-12-07 · Search Console verification
 
 Added the Google Search Console ownership verification file for the portfolio URL.
@@ -18,6 +26,8 @@ Updated the homepage experience row with the official KOREATECH shield.
 - Updated the article newsletter form and route for Buttondown double opt-in. Production signups require the Buttondown API key.
 
 ## Version History
+
+- 2026-12-08: French versions of every article, generated share images, an animated header for the SQE article, a rewritten transformers guide with four interactive figures, compiler figures, and China photos matched to their captions.
 
 - 2026-12-07: New article, "When should an AI agent search its memory twice?", explaining the SQE paper in plain language with four interactive figures. Articles can now place interactive figures with `{{figure:name}}`.
 

@@ -1,7 +1,7 @@
 # Status
 
 ## Current Focus
-New site design is live in production (2026-12-01). Next: fixes from the model council review, ranked for AI research labs.
+Articles: French versions, share cards, new figures and rewrites are committed on the branch (2026-12-08), not yet deployed. Next: owner review of the rewritten texts, then deploy.
 
 ## Branch
 `feat/research-redesign-20261130` (worktree `portfolio-redesign-20261130`), pushed. Production is deployed with the Vercel CLI (`vercel deploy` then `vercel promote`), not from `main`. A PR into `main` records the release.
@@ -29,7 +29,10 @@ New site design is live in production (2026-12-01). Next: fixes from the model c
 
 16. Published "When should an AI agent search its memory twice?" (`/blog/when-should-an-agent-search-twice`) with four interactive SQE figures, placed with `{{figure:name}}` markers. Facts checked against the paper and seed-42 data.
 
+17. 2026-12-08: French version of every article (SQE, China, compiler, transformers; Hermes already had one). Figures take the article language. Generated 1200x630 share card per article at `/og/<slug>` (`src/app/og/[slug]/route.tsx`, fonts and cropped covers in `src/app/og/`). SQE article has a `memory` header scene. Transformers guide rewritten with four figures (`attn-explorer`, `attn-math`, `attn-heads`, `attn-position`); compiler article rewritten with `ccc-numbers` and `ccc-tries`. China photos matched to their captions and text rewritten.
+
 ## Next Steps
+0. Owner review of the rewritten China, compiler and transformers texts and the French versions, then deploy with `vercel deploy` and `vercel promote`. After deploy, check a share preview (LinkedIn Post Inspector, X card) for one article.
 1. Council fixes: invisible "Open App" buttons on `/gallery/apps`, custom 404, per-page OG image and URL, prune sitemap and llms.txt, loop red sparks and freeze, section headings as h2, 44 px tap targets, JSON-LD fixes.
 2. Owner decisions: KOREATECH and Sikili dates, "Now" line (open to what), keep or drop `/reading`, `/events`, `/gallery/apps`, hide the Transformers post.
 3. Resume PDF is out of date (no publications, TourCI, 400+ stars, typos).
@@ -40,6 +43,8 @@ New site design is live in production (2026-12-01). Next: fixes from the model c
 Buttondown signups require the production `BUTTONDOWN_API_KEY`. No key was received through the private prompt.
 
 ## Last Verified
+2026-12-08: tsc, lint, `npm test` (15 pass) and `next build` green; 11 share cards prerendered and served as image/png locally. Local production server in Chrome: no console errors, no horizontal overflow on the transformers, compiler, SQE, China and French SQE articles at 320, 390, 760 and 1280 px; every figure captured and checked in EN and FR. Light theme not checked in screenshots.
+
 2026-12-01: tsc, lint, `npm test` (14 pass), build green. Production: all main routes 200, `/about` 308 to `/`, `s.reinvent-labs.com` redirects to `/links`, no console errors or horizontal overflow at 1280 px and 390 px.
 
 2026-12-01: Vercel deployment `dpl_FwnoxJ1KTr5ZYJJC1xHDLFNxNPEu` runs
