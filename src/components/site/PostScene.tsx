@@ -18,7 +18,7 @@ const hash = (n: number) => { const s = Math.sin(n * 127.1) * 43758.5453; return
 interface Ctx { cx: CanvasRenderingContext2D; W: number; H: number; u: number; t: number }
 type Pt = { x: number; y: number };
 
-export type SceneName = "agent" | "compiler" | "attention" | "city";
+export type SceneName = "agent" | "compiler" | "attention" | "city" | "memory";
 
 /** What each scene shows, for screen readers. */
 const LABELS: Record<SceneName, string> = {
@@ -26,9 +26,10 @@ const LABELS: Record<SceneName, string> = {
   compiler: "Code flows through the AI-written C compiler: the Linux kernel compiles, a small freshman program fails.",
   attention: "Self-attention: each word in a sentence looks at the others, with thicker arcs for stronger attention.",
   city: "A night skyline of Shenzhen with a metro line and silent electric traffic.",
+  memory: "A question searches a grid of saved agent steps. The best match is below the 65% line, so four rewrites search again and find the right memory.",
 };
 // Seconds per loop. The compiler shows two runs, so it gets more time.
-const PERIOD: Record<SceneName, number> = { agent: 7, compiler: 9, attention: 9, city: 12 };
+const PERIOD: Record<SceneName, number> = { agent: 7, compiler: 9, attention: 9, city: 12, memory: 10 };
 
 function dot({ cx }: Ctx, p: Pt, r: number, c: RGB, a = 1) {
   const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 4);
@@ -211,7 +212,68 @@ function city(g: Ctx) {
   cx.fillStyle = "#fff"; cx.beginPath(); cx.roundRect(tx - 14, sy - 4, 28, 8, 4); cx.fill();
 }
 
-const SCENES: Record<SceneName, (g: Ctx) => void> = { agent, compiler, attention, city };
+const COLS = 9, ROWS = 5;
+/** Memories the plain search ranks first (wrong), and the one the rewrites agree on (right). */
+const FIRST = 11, RIGHT = 31;
+const PROBE_HITS = [[RIGHT, 6, 20], [RIGHT, 14, 39], [RIGHT, 25, 3], [RIGHT, 17, 42]];
+
+/** SQE article: search once, check the 65% line, rewrite four ways, search again, merge onto the right memory. */
+function memory(g: Ctx) {
+  const { cx, W, H, u } = g;
+  const narrow = W < 520;
+  const gx = W * (narrow ? 0.4 : 0.44), gy = H * 0.16, gw = W * (narrow ? 0.56 : 0.5), gh = H * 0.68;
+  const cw = gw / COLS, ch = gh / ROWS;
+  const cell = (i: number): Pt => ({ x: gx + (i % COLS) * cw + cw / 2, y: gy + Math.floor(i / COLS) * ch + ch / 2 });
+  const q = { x: W * 0.1, y: H * 0.5 };
+  const fade = Math.min(seg(u, 0, 0.04), 1 - seg(u, 0.95, 1));
+  cx.globalAlpha = fade;
+
+  const sweep = seg(u, 0.08, 0.3), first = seg(u, 0.3, 0.34), meter = seg(u, 0.36, 0.48);
+  const fan = seg(u, 0.52, 0.62), hits = seg(u, 0.62, 0.74), found = seg(u, 0.76, 0.8);
+
+  // Memory grid: one card per saved step.
+  for (let i = 0; i < COLS * ROWS; i++) {
+    const c = cell(i);
+    const hitCount = PROBE_HITS.filter((h) => h.includes(i)).length;
+    const lit = i === RIGHT ? Math.max(found, hits * 0.6) : hitCount ? hits * 0.35 : 0;
+    const wrong = i === FIRST ? first * (1 - fan) : 0;
+    cx.fillStyle = rgba(i === RIGHT && found > 0 ? GREEN : wrong > 0 ? BLUE : INK, 0.1 + lit * 0.7 + wrong * 0.5);
+    cx.beginPath(); cx.roundRect(c.x - cw * 0.38, c.y - ch * 0.3, cw * 0.76, ch * 0.6, 4); cx.fill();
+  }
+  text(g, "memory", gx, gy - 12, INK, "left", 0.7);
+
+  // The question and the first search sweeping the grid.
+  dot(g, q, 7, BLUE);
+  text(g, "question", q.x, q.y + 30);
+  if (sweep > 0 && sweep < 1) {
+    cx.fillStyle = rgba(BLUE, 0.16);
+    cx.fillRect(gx + gw * sweep - 10, gy - 6, 20, gh + 12);
+  }
+  if (first > 0 && fan < 1) line(g, q, cell(FIRST), BLUE, 0.5 * first * (1 - fan), 1.5);
+
+  // Confidence meter under the question, with the 65% line.
+  const mx = W * 0.04, my = H * 0.78, mw = W * (narrow ? 0.3 : 0.32);
+  cx.fillStyle = rgba(INK, 0.14); cx.fillRect(mx, my, mw, 4);
+  cx.fillStyle = rgba(BLUE, 0.9); cx.fillRect(mx, my, mw * 0.49 * meter, 4);
+  line(g, { x: mx + mw * 0.65, y: my - 7 }, { x: mx + mw * 0.65, y: my + 11 }, INK, 0.8 * Math.max(meter, 0.3), 1.5);
+  if (meter > 0) text(g, meter >= 1 ? "49% · unsure" : `${Math.round(49 * meter)}%`, mx, my - 12, BLUE, "left");
+  text(g, "65%", mx + mw * 0.65, my + 26, INK, "center", 0.6);
+
+  // Four rewrites fan out from the question and search again.
+  PROBE_HITS.forEach((targets, k) => {
+    const p = { x: q.x + W * (narrow ? 0.14 : 0.16), y: H * (0.22 + k * 0.16) };
+    const at = along(q, p, fan);
+    if (fan > 0) dot(g, at, 3.5, GREEN, 0.4 + 0.6 * (1 - found * 0.6));
+    if (hits > 0) targets.forEach((tIdx) => line(g, at, cell(tIdx), GREEN, 0.28 * hits * (1 - found * 0.5)));
+  });
+  if (found > 0) {
+    line(g, q, cell(RIGHT), GREEN, found, 2);
+    text(g, "found", cell(RIGHT).x, cell(RIGHT).y - ch * 0.42, GREEN);
+  }
+  cx.globalAlpha = 1;
+}
+
+const SCENES: Record<SceneName, (g: Ctx) => void> = { agent, compiler, attention, city, memory };
 
 /**
  * Animated article header. Each post names a scene in its frontmatter (`animation:`); the scene

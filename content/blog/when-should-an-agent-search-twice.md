@@ -6,6 +6,9 @@ tags: ["AI", "Agents", "Memory", "Research", "Retrieval"]
 category: "Research"
 coverImage: "/images/blog/sqe/cover.webp"
 coverAlt: "A question searching a grid of saved memories, with one memory found"
+animation: "memory"
+lang: "en"
+translation: "quand-un-agent-ia-doit-il-chercher-deux-fois"
 published: true
 ---
 
