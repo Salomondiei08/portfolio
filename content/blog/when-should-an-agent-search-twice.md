@@ -1,5 +1,5 @@
 ---
-title: "When should an AI agent search its memory twice?"
+title: "When does rewriting a query help an AI agent's memory?"
 date: "2026-12-07"
 description: "A plain-language tour of my SQE paper: why coding agents need memory, how memory search works, and what happened when I let the agent rewrite its own questions."
 tags: ["AI", "Agents", "Memory", "Research", "Retrieval"]

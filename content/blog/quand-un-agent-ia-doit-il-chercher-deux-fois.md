@@ -1,5 +1,5 @@
 ---
-title: "Quand un agent IA doit-il chercher deux fois dans sa mémoire ?"
+title: "Quand la reformulation d'une requête aide-t-elle la mémoire d'un agent IA ?"
 date: "2026-12-07"
 description: "Mon article de recherche SQE expliqué simplement : pourquoi les agents de code ont besoin de mémoire, comment on cherche dedans, et ce qui s'est passé quand j'ai laissé l'agent reformuler ses propres questions."
 tags: ["IA", "Agents", "Mémoire", "Recherche", "Retrieval"]
