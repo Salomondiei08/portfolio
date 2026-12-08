@@ -1,131 +1,101 @@
 ---
 title: "I Tried the AI-Generated C Compiler (It Compiled the Linux Kernel, But Not My Freshman Code)"
 date: "2026-02-14"
-description: "I tested Anthropic's AI-generated C compiler on an old C project and learned where it shines, where it breaks, and why Docker helped."
+description: "I tested Anthropic's AI-written C compiler on an old C project from my first year of university: where it worked, where it broke, and why Docker helped."
 tags: ["AI", "Compilers", "Rust", "C", "Docker", "Anthropic"]
 category: "Experiments"
 animation: "compiler"
+lang: "en"
+translation: "compilateur-c-ecrit-par-ia"
 published: true
 ---
 
-So Anthropic just dropped something wild: a [fully functional C compiler written entirely by Claude Opus 4.6](https://www.anthropic.com/engineering/building-c-compiler). Not "Claude helped write it" or "Claude generated boilerplate." No—16 parallel Claude instances churned out 100,000 lines of Rust over two weeks, consumed $20,000 in API credits, and somehow produced a compiler that can build the Linux kernel.
+Anthropic published a [C compiler written entirely by Claude Opus 4.6](https://www.anthropic.com/engineering/building-c-compiler). Sixteen Claude instances worked in parallel for two weeks, wrote 100,000 lines of Rust, spent $20,000 in API credits, and the result can build the Linux kernel.
 
-Naturally, I had to try compiling my freshman year C project with it.
+I wanted to know what it would do with something much smaller, so I tried it on a C project from my first year of university. It did not go smoothly on my Mac, and I learned more from the failures than I would have from a clean run.
 
-Spoiler: it didn't go smoothly on macOS, but the journey was educational.
+{{figure:ccc-numbers}}
 
-## What Even Is This Thing?
+## What CCC is
 
-The repo is called [CCC — Claude's C Compiler](https://github.com/anthropics/claudes-c-compiler), and it's legitimately impressive. This isn't a toy parser—it's a complete toolchain with its own frontend, SSA-based IR, optimizer, code generator, assembler, and linker. It targets x86-64, i686, AArch64, and RISC-V.
+The repository is called [CCC, Claude's C Compiler](https://github.com/anthropics/claudes-c-compiler). It is a complete toolchain, with its own frontend, an SSA-based intermediate representation, an optimizer, a code generator, an assembler and a linker. It targets x86-64, i686, AArch64 and RISC-V.
 
-According to Anthropic's blog post, this thing can compile PostgreSQL, SQLite, Redis, FFmpeg, and even QEMU. It passes 99% of the GCC torture test suite. It can compile and run Doom.
+According to Anthropic's post, it compiles PostgreSQL, SQLite, Redis, FFmpeg and QEMU, passes 99% of the GCC torture test suite, and can compile and run Doom. I did not expect that from AI-written code.
 
-That's... kind of insane for AI-generated code.
+## My test: a first-year algorithms project
 
-## My Test: A Freshman Year Algorithm Project
+I used an old [C algorithms project from my first year](https://github.com/Salomondiei08/Algorithm). It is ordinary student code that calls the standard library. If CCC could handle the Linux kernel, I assumed it would handle this.
 
-I grabbed an old [C algorithms project from my freshman year](https://github.com/Salomondiei08/Algorithm)—nothing fancy, just basic student code with standard library calls. I figured if CCC could handle the Linux kernel, it could handle this.
+I went through four steps:
 
-I tried four things:
-1. Built the compiler with Rust/Cargo
-2. Compiled my code with good old `gcc` (sanity check)
-3. Tried `ccc-arm` on macOS
-4. Gave up and moved to Docker
+1. Built the compiler with Rust and Cargo.
+2. Compiled my code with `gcc`, to check that the project itself was fine.
+3. Tried `ccc-arm` directly on macOS.
+4. Moved to Docker when that failed.
 
-## Round 1: GCC vs CCC on macOS
+The figure below lets you pick each setup I tried and see what happened.
 
-With `gcc`, my project compiled instantly. Zero drama. This is what 40+ years of compiler maturity looks like.
+{{figure:ccc-tries}}
 
-With `ccc-arm` on my Apple Silicon Mac? Immediate failure. Missing standard headers:
-- No `stdio.h`
-- No `stdlib.h`
-- No nothing
+## On macOS: missing headers
 
-This isn't a bug—it's by design. CCC assumes a Linux environment with Linux-style system headers and library paths. macOS is a completely different world with its own SDK, and CCC just... doesn't speak that language.
+With `gcc`, the project compiled straight away, as you would expect from a compiler with more than 40 years behind it.
 
-## Round 2: Docker to the Rescue (Sort Of)
+With `ccc-arm` on my Apple Silicon Mac, it failed at once. It could not find `stdio.h`, `stdlib.h` or any other standard header.
 
-Inside an ARM64 Linux container, things got better. The compiler could actually run, and the headers were there. Progress!
+This is how CCC is designed. It expects a Linux system, with Linux-style system headers and library paths. macOS keeps its headers and libraries in its own SDK, in places CCC does not look.
 
-But then linking failed. My code called standard library functions (`printf`, `scanf`, `system`), and CCC's linker couldn't resolve them. The symbols were just... missing.
+## In Docker: compiling works, linking does not
 
-The workaround: compile objects with `ccc-arm`, then link with `gcc`. This hybrid approach actually worked, and my program ran.
+Inside an ARM64 Linux container, the compiler ran and found the headers. Then linking failed. My code calls standard library functions such as `printf`, `scanf` and `system`, and CCC's linker could not resolve them.
 
-## The Architecture Gotcha
+What worked was splitting the job: compile the object files with `ccc-arm`, then link them with `gcc`. With that, my program built and ran.
 
-Here's a fun trap I hit: even on the correct OS, using the wrong CCC binary breaks everything.
+## Picking the wrong binary
 
-My Docker container was ARM64 Linux, but if you accidentally use the default `ccc` (which targets x86-64), you get incompatible object files that refuse to link. The fix was simple—use `ccc-arm` for ARM, `ccc` for x86-64—but it's easy to miss.
+Even on the right operating system, the wrong CCC binary breaks the build. My container was ARM64 Linux. The default `ccc` binary targets x86-64, so if you use it there by mistake, you get object files for the wrong architecture and they refuse to link. The fix is to use `ccc-arm` on ARM and `ccc` on x86-64, but it is an easy mistake to make, and CCC does not warn you.
 
-The lesson: CCC cares *deeply* about target architecture. Pick the wrong variant, get garbage output.
+## Where it fell short of GCC
 
-## Where CCC Falls Short (Compared to GCC)
+From my own test:
 
-Based on my actual hands-on experience, here's where CCC struggled:
+1. **Platforms.** GCC runs everywhere. CCC runs on Linux only for now, so on macOS or Windows you need a VM or a container.
+2. **Headers.** GCC knows where everything is. CCC sometimes needed include paths passed by hand, even on Linux.
+3. **Linking.** CCC's linker could not link my small project without help, so I used `gcc` for the last step.
+4. **Architecture.** GCC is forgiving here. CCC produces object files that will not link if you pick the variant for the wrong platform.
+5. **Workflow.** GCC has decades of polish. CCC feels like the research prototype it is. The error messages were fine, but the whole process needed more attention from me.
 
-**1. Platform Support**  
-GCC works everywhere. CCC is Linux-only (for now). If you're on macOS or Windows, you're spinning up a VM or container. Not the end of the world, but definitely friction.
+## Why it is still impressive
 
-**2. Header/Sysroot Setup**  
-GCC just knows where everything is. CCC sometimes needed manual include paths, even on Linux.
+I needed Docker and a split compile and link step, and GCC is the better tool for real work. Still, CCC is a clean-room implementation written by an AI with no internet access during development and no copying from GCC's source code.
 
-**3. Linking Reliability**  
-GCC's linker is rock-solid. CCC's linker couldn't handle my (admittedly simple) project without help. I had to fall back to `gcc` for the final link step.
+I was surprised it works at all, and more surprised that it builds PostgreSQL and the Linux kernel.
 
-**4. Architecture Sensitivity**  
-GCC is pretty forgiving. CCC will silently produce broken binaries if you pick the wrong variant for your platform.
+## How to try it
 
-**5. Developer Experience**  
-GCC has decades of polish. CCC feels like a research prototype (because it is). The error messages are fine, but the whole workflow requires more babysitting.
+What worked for me:
 
-## But Let's Be Real: This Is Still Remarkable
-
-Yes, I had to jump through hoops. Yes, I needed Docker and a hybrid compile/link workflow. Yes, GCC is objectively better for actual development.
-
-But CCC is a *clean-room implementation* written by an AI. No internet access during development. No copying from GCC source code. Just Claude, Rust, and a lot of API calls.
-
-The fact that it works *at all* is wild. The fact that it can build real projects like PostgreSQL and the Linux kernel? That's legitimately impressive, even with limitations.
-
-## How to Actually Use It (What Worked for Me)
-
-If you want to try CCC yourself, here's the reliable path based on my experience:
-
-1. **Use Linux.** Docker, WSL, VM—doesn't matter. Just not native macOS/Windows.
+1. **Use Linux.** Docker, WSL or a VM are all fine. Native macOS and Windows are not.
 2. **Build in release mode.** Debug builds are slower and buggier.
-3. **Match your architecture.** ARM container? Use `ccc-arm`. x86-64 container? Use `ccc`.
-4. **Pass explicit include paths if needed.** CCC might not find headers automatically.
-5. **Be ready to use GCC for linking.** Compile with CCC, link with `gcc`, move on with your life.
+3. **Match your architecture.** Use `ccc-arm` in an ARM container and `ccc` in an x86-64 one.
+4. **Pass include paths if needed.** CCC may not find the headers on its own.
+5. **Link with GCC if the CCC linker fails.** Compile with CCC, link with `gcc`.
 
-## The Bigger Picture
+## What it shows about AI development
 
-This project isn't trying to replace GCC tomorrow. It's a proof of concept for what autonomous AI development can achieve.
+Anthropic built CCC to see how far autonomous AI development can go. They ran 16 Claude instances with little human intervention. Each one picked tasks, wrote code, debugged and pushed changes on its own. The humans mostly wrote tests and watched. I find that exciting and a little unsettling.
 
-Anthropic ran 16 parallel Claude instances with minimal human intervention. Each agent picked tasks, wrote code, debugged issues, and pushed changes—autonomously. The human's job was mostly writing tests and watching.
+The compiler has clear limits. Its output is slower than GCC's with optimizations turned off. The Rust is reasonable but not expert level, and some features still call GCC under the hood. But it works, and an AI built it in two weeks.
 
-That workflow is... kind of unsettling? And exciting? Both?
+## Should you use it?
 
-The compiler has rough edges. The generated code is slower than GCC with optimizations *disabled*. The Rust code quality is "reasonable" but not expert-level. Some features still call out to GCC under the hood.
+For real work, no. Use GCC or Clang: they are faster, run on more systems, are better tested, and are maintained by people who care about backwards compatibility.
 
-But it *exists*. It *works*. And it was built by an AI in two weeks.
-
-## Should You Use CCC for Real Work?
-
-God, no. Use GCC or Clang. They're faster, more portable, better tested, and actually maintained by humans who care about backwards compatibility.
-
-But should you *try* CCC to see what AI-generated compiler infrastructure looks like? Absolutely. Clone the repo, pick a simple C project, and see how far you get. It's a fascinating glimpse into where software development might be headed.
-
-## Final Thoughts
-
-Innovation is messy. CCC proves that AI can tackle legitimately hard engineering problems—but also that we're not at "push a button, get production-ready software" yet.
-
-For now, if you need a C compiler: use GCC.  
-If you want to explore the cutting edge of AI-generated toolchains: give CCC a spin.
-
-Just maybe do it in Docker.
+To see what AI-written compiler infrastructure looks like, yes. Clone the repository, pick a small C project and see how far you get. Do it in Docker.
 
 ---
 
 **Resources:**
-- [CCC GitHub Repository](https://github.com/anthropics/claudes-c-compiler)
-- [Anthropic's Blog Post: Building a C Compiler with Agent Teams](https://www.anthropic.com/engineering/building-c-compiler)
-- [My Test Project (Freshman Year Algorithms)](https://github.com/Salomondiei08/Algorithm)
+- [CCC on GitHub](https://github.com/anthropics/claudes-c-compiler)
+- [Anthropic's post: Building a C compiler with agent teams](https://www.anthropic.com/engineering/building-c-compiler)
+- [My test project (first-year algorithms)](https://github.com/Salomondiei08/Algorithm)
