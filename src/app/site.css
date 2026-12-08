@@ -331,10 +331,61 @@ a:hover .mark { transform: scale(1.06); }
 .post .viz .res { font-weight: 700; font-size: 14px; }
 .post .viz .res.helped { color: var(--viz-green); }
 .post .viz .res.hurt { color: var(--viz-coral); }
+/* Compiler figures: counters, chips, setups and the four-stage pipeline. */
+.post .viz .stats { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.post .viz .stats li { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--viz-raised); border: 1px solid var(--viz-line); display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; line-height: 1.4; color: var(--viz-muted); }
+.post .viz .stats .big { font-size: clamp(24px, 6.4vw, 32px); font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.post .viz .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.post .viz .chips li { margin: 0; padding: 6px 12px; border-radius: 999px; font-size: 14.5px; background: var(--viz-green-soft); color: var(--viz-green); font-weight: 600; opacity: 0; translate: 0 6px; transition: opacity 0.4s var(--ease-out), translate 0.4s var(--ease-out); }
+.post .viz .chips.in li { opacity: 1; translate: 0 0; }
+.post .viz .setups { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 0 0 16px; }
+.post .viz .setups button { height: auto; min-height: 64px; padding: 10px 12px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; }
+.post .viz .setups small { font-size: 13px; font-weight: 500; color: inherit; opacity: 0.8; }
+.post .viz .setups button[aria-pressed="true"] code { color: var(--viz-bg); }
+.post .viz .pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.post .viz .pipe li { margin: 0; padding: 12px 10px; border-radius: 14px; border: 1.5px solid var(--viz-line); background: var(--viz-raised); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 14.5px; font-weight: 600; animation: pipe-in 0.45s var(--ease-out) both; }
+.post .viz .pipe .mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; background: var(--viz-bg); }
+.post .viz .pipe .ok { border-color: var(--viz-green); }
+.post .viz .pipe .ok .mark { background: var(--viz-green); color: var(--viz-bg); }
+.post .viz .pipe .fail { border-color: var(--viz-coral); }
+.post .viz .pipe .fail .mark { background: var(--viz-coral); color: var(--viz-bg); }
+.post .viz .pipe .skip { opacity: 0.45; border-style: dashed; }
+@keyframes pipe-in { from { opacity: 0; translate: 0 8px; } }
+
+/* Transformer figures: attention words, the worked calculation, two heads, positional waves. */
+.post .viz .words { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+.post .viz .words button { min-height: 52px; padding: 4px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font-weight: 600; line-height: 1.2; background: color-mix(in srgb, var(--viz-blue) calc(var(--w) * 70%), var(--viz-raised)); color: var(--viz-ink); transition: background-color 0.35s var(--ease-out); }
+.post .viz .words button small { font-size: 11.5px; font-weight: 500; opacity: 0.85; }
+.post .viz .words button[aria-pressed="true"] { background: var(--viz-ink); color: var(--viz-bg); }
+.post .viz .steps button { padding: 0 8px; font-size: 14.5px; }
+.post .viz .calc { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 16px; }
+.post .viz .calc th, .post .viz .calc td { padding: 8px 10px; border-bottom: 1px solid var(--viz-line); text-align: left; color: var(--viz-ink); }
+.post .viz .calc thead th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--viz-muted); font-weight: 600; }
+.post .viz .calc td:nth-child(2) { position: relative; width: 50%; }
+.post .viz .calc .wbar { position: absolute; left: 0; top: 6px; bottom: 6px; border-radius: 6px; background: var(--viz-blue-soft); transition: width 0.5s var(--ease-out); }
+.post .viz .calc .num { position: relative; font-variant-numeric: tabular-nums; font-weight: 600; padding-left: 6px; }
+.post .viz .out code { font-weight: 700; color: var(--viz-green); }
+.post .viz svg.heads { display: block; width: 100%; max-width: 420px; margin: 4px auto 8px; }
+.post .viz svg.heads text { font: 500 14px var(--font-plex), system-ui, sans-serif; fill: var(--viz-ink); }
+.post .viz svg.heads .link { fill: none; stroke: var(--viz-blue); stroke-width: 2; opacity: 0.55; stroke-dasharray: 200; animation: draw 0.6s var(--ease-out) both; }
+.post .viz svg.heads .link.strong { stroke: var(--viz-green); stroke-width: 3; opacity: 0.95; }
+@keyframes draw { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
+.post .viz .pe { --pe-pos: 31, 102, 184; --pe-neg: 194, 54, 44; display: flex; flex-direction: column; gap: 2px; margin: 4px 0 12px; }
+.dark .post .viz .pe { --pe-pos: 140, 204, 255; --pe-neg: 255, 154, 154; }
+.post .viz .pe .row { display: grid; grid-template-columns: repeat(32, 1fr); gap: 2px; border-radius: 3px; transition: box-shadow 0.2s; }
+.post .viz .pe .row.on { box-shadow: 0 0 0 2px var(--viz-ink); }
+.post .viz .pe i { height: 9px; border-radius: 2px; }
+.post .viz .range { display: flex; flex-direction: column; gap: 6px; font-size: 15.5px; color: var(--viz-ink); }
+.post .viz .range input { width: 100%; min-height: 44px; accent-color: var(--viz-blue); }
 .post .viz .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (max-width: 520px) {
   .post .viz { padding: 16px; border-radius: 18px; }
   .post .viz .mems, .post .viz .cards, .post .viz .probes { grid-template-columns: 1fr; }
   .post .viz .dots { gap: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .post .viz * { transition: none !important; } }
+@media (max-width: 520px) {
+  .post .viz .pipe { grid-template-columns: 1fr 1fr; }
+  .post .viz .steps { flex-wrap: wrap; }
+  .post .viz .steps button { flex: 1 1 40%; }
+}
+@media (prefers-reduced-motion: reduce) { .post .viz * { transition: none !important; animation: none !important; } }

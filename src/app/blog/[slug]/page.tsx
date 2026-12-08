@@ -175,7 +175,7 @@ export default async function BlogPostPage({ params }: Props) {
         )}
         {post.blocks.map((block, i) =>
           "figure" in block ? (
-            <ArticleFigure key={i} name={block.figure} />
+            <ArticleFigure key={i} name={block.figure} lang={post.lang} />
           ) : (
             <div key={i} className="blog-content" dangerouslySetInnerHTML={{ __html: block.html }} />
           ),
